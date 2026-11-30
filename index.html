@@ -84,15 +84,14 @@ h1{font-weight:700}h2{font-weight:600;font-size:clamp(34px,4.4vw,64px)}h3{font-w
 #map{height:clamp(460px,70vh,660px);direction:ltr;background:#EFEDE9;z-index:1}
 #map .leaflet-tile-pane{filter:grayscale(1) sepia(.12) contrast(.92) brightness(1.06)}
 .pinw{position:relative;width:56px;height:70px;display:flex;flex-direction:column;align-items:center}
-.pinw .pc{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(20,20,20,.28),inset 0 0 0 2.5px var(--pinc);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.pinw .pc{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(20,20,20,.28),inset 0 0 0 2.5px var(--pinc)}
 .pinw .pc svg{width:30px;height:30px;overflow:visible}
 .pinw::after{content:"";width:0;height:0;border-inline:7px solid transparent;border-top:9px solid var(--pinc);margin-top:-1px}
 .pinw b{position:absolute;top:-6px;inset-inline-start:-8px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--pinc);color:#fff;font:700 13px/26px var(--disp);text-align:center;box-shadow:0 0 0 2.5px #fff}
 .pinw.ok{--pinc:#141414}.pinw.ok b{background:#C9A35A;color:#141414}
 .pinw.sold{--pinc:var(--sold)}
-.pinw .nm{position:absolute;top:100%;margin-top:4px;white-space:nowrap;direction:rtl;font:600 12.5px var(--disp);color:var(--ink);background:#fff;padding:3px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.15);opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s;pointer-events:none}
-.leaflet-marker-icon:hover .pinw .pc,.leaflet-marker-icon:focus .pinw .pc{transform:translateY(-4px) scale(1.06)}
-.leaflet-marker-icon:hover .pinw .nm,.leaflet-marker-icon:focus .pinw .nm{opacity:1;transform:none}
+.pinw .nm{position:absolute;top:100%;margin-top:4px;white-space:nowrap;direction:rtl;font:600 12.5px var(--disp);color:var(--ink);background:#fff;padding:3px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.15);opacity:0;pointer-events:none}
+.leaflet-marker-icon:hover .pinw .nm,.leaflet-marker-icon:focus .pinw .nm{opacity:1}
 .dlabel{font:600 14px var(--disp);color:var(--ink);white-space:nowrap;direction:rtl;width:max-content!important;height:auto!important;letter-spacing:.02em;background:rgba(255,255,255,.85);padding:2px 10px}
 .card-pop .leaflet-popup-content-wrapper{border-radius:0;padding:0;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.2)}
 .card-pop .leaflet-popup-content{margin:0;width:260px!important;direction:rtl;font-family:"IBM Plex Sans Arabic",sans-serif}
@@ -288,6 +287,25 @@ footer .word{font:800 clamp(64px,10vw,150px)/.85 var(--disp);letter-spacing:-.03
 footer p{color:var(--muted);margin-top:10px}
 @media(max-width:900px){.atile b{font-size:19px}.atile .at{padding:14px}.atiles{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.pcards{grid-template-columns:1fr}.plan-grid,.about{grid-template-columns:1fr}footer .fcols{grid-template-columns:1fr 1fr}.alplan svg{height:auto;width:100%}}
 
+.mcards{display:none}
+@media(max-width:760px){.tscroll{display:none}.mcards{display:grid;gap:12px;margin-top:14px}
+.pchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.pchips button{flex:none}
+.mc{background:var(--white);padding:16px;display:grid;gap:12px}
+.mc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mc-h b{display:block;font:600 19px var(--disp)}.mc-h span{color:var(--muted);font-size:14px}
+.mc-a{font:700 30px/1 var(--disp)!important;color:var(--ink)!important;white-space:nowrap}.mc-a small{font-size:.45em;margin-inline-start:3px}
+.mc-x{font-size:13.5px;color:var(--ok);font-weight:600}
+.mc-p{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc-p div{background:var(--paper);padding:10px 12px;display:grid}
+.mc-p span,.mc-plan span{font-size:12.5px;color:var(--muted)}
+.mc-p b{font:600 17px var(--disp);font-variant-numeric:tabular-nums}
+.mc-plan{display:grid;grid-template-columns:1.1fr 1.1fr .8fr;gap:8px}
+.mc-plan div{display:grid}.mc-plan b{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.mc-b{min-height:46px;font-size:15px}
+.servs{grid-template-columns:1fr}
+.pay2{padding:14px}.pbig b{font-size:24px}.sched{max-height:none}.sched li{font-size:13.5px}
+.uv-panel{padding:20px 16px}.ustats b{font-size:17px}}
+
 /* finishing */
 .fin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:center}
 .fin dl{margin:28px 0 0;display:grid;gap:18px}.fin dt{font:600 20px var(--disp)}.fin dd{margin:4px 0 0;color:var(--muted)}
@@ -413,7 +431,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
     <div class="shead"><h2 class="rv">الأسعار وخطط التقسيط</h2><p class="rv">مقدم 50% والباقي على أقساط كل 3 شهور لمدة 12 أو 18 شهر، أو خصم لما تدفع كاش.</p></div>
     <div class="pchips rv" id="pchips" role="group" aria-label="فلتر حسب المشروع"></div>
     <p class="hint2" id="pcount"></p>
-    <div class="tscroll rv"><table class="ptable stack" id="ptable"></table></div>
+    <div class="tscroll rv"><table class="ptable" id="ptable"></table></div><div class="mcards" id="mcards"></div>
     <div class="servs rv">
       <div><b>مصاريف الخدمات</b><span>حصة جراج 100,000 · حصة أسانسير 100,000 · عداد مياه 100,000 · عداد كهرباء 100,000 ج.م (المحلات: العدادات بس)</span></div>
       <div><b>مواعيد التسليم</b><span>التسليم المتوقع خلال سنة، والتسليم النهائي خلال سنة ونص</span></div>
@@ -933,9 +951,9 @@ if(window.L){
  new TileL({minZoom:13,maxZoom:17,maxNativeZoom:16,bounds,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  DISTRICTS.forEach(d=>L.marker([d.lat,d.lng],{icon:L.divIcon({className:'dlabel',html:esc(d.name)}),interactive:false,keyboard:false}).addTo(map));
  BUILDINGS.forEach((b,i)=>{const a=avail(b);
-  const m=L.marker([b.lat,b.lng],{title:`${b.name}، ${a?a+' وحدات متاحة':'مكتملة البيع'}`,riseOnHover:true,icon:L.divIcon({className:'',html:`<div class="pinw ${a?'ok':'sold'}"><span class="pc">${pinIso()}</span><b>${a||b.floors.flatMap(f=>f.units).length}</b><span class="nm">${esc(b.name)}</span></div>`,iconSize:[56,70],iconAnchor:[28,62],popupAnchor:[0,-64]})}).addTo(map);
-  m.bindPopup(`<button class="bcard" type="button" data-b="${i}"><div class="im" style="background-image:url('${esc(b.cover)}')"></div><div class="bd"><b>${esc(b.name)}</b><span class="s">${esc(b.district)} · ${b.nf} أدوار · من ${egp(Math.min(...b.floors.flatMap(f=>f.units).filter(u=>u.cash).map(u=>u.cash)))} ج.م</span><span class="go"><span style="color:${a?'inherit':'var(--sold)'}">${a?a+' وحدات متاحة':'مكتملة البيع'}</span><span>اختار الدور ←</span></span></div></button>`,{className:'card-pop',closeButton:false,autoPan:true,autoPanPadding:[24,24],maxWidth:260,minWidth:260});
-  m.on('mouseover',()=>m.openPopup());
+  const m=L.marker([b.lat,b.lng],{title:`${b.name}، ${a?a+' وحدات متاحة':'مكتملة البيع'}`,riseOnHover:false,icon:L.divIcon({className:'',html:`<div class="pinw ${a?'ok':'sold'}"><span class="pc">${pinIso()}</span><b>${a||b.floors.flatMap(f=>f.units).length}</b><span class="nm">${esc(b.name)}</span></div>`,iconSize:[56,70],iconAnchor:[28,62],popupAnchor:[0,-64]})}).addTo(map);
+  m.bindPopup(`<button class="bcard" type="button" data-b="${i}"><div class="im" style="background-image:url('${esc(b.cover)}')"></div><div class="bd"><b>${esc(b.name)}</b><span class="s">${esc(b.district)} · ${b.nf} أدوار · من ${egp(Math.min(...b.floors.flatMap(f=>f.units).filter(u=>u.cash).map(u=>u.cash)))} ج.م</span><span class="go"><span style="color:${a?'inherit':'var(--sold)'}">${a?a+' وحدات متاحة':'مكتملة البيع'}</span><span>اختار الدور ←</span></span></div></button>`,{className:'card-pop',closeButton:true,autoPan:false,maxWidth:260,minWidth:260});
+  m.on('mouseover',()=>{if(!m.isPopupOpen())m.openPopup()});
   m.on('keypress',e=>{if(e.originalEvent.key==='Enter')openBuilding(i)});
  });
  map.on('popupopen',e=>{const c=e.popup.getElement().querySelector('.bcard');if(c)c.onclick=()=>{openBuilding(+c.dataset.b);map.closePopup()}});
@@ -1033,13 +1051,18 @@ function openUnit(k,view,pmode){cur.u=k;const b=BUILDINGS[cur.b],F=b.floors[cur.
 
 /* ---------- prices table ---------- */
 const priceRows=[];BUILDINGS.forEach((b,bi)=>b.floors.forEach((f,fi)=>f.units.forEach((u,ui)=>{if(!u.sold&&u.inst)priceRows.push({b,bi,fi,ui,u,f})})));
-let pf='all';
+let pf='all',mLim=6;
 function drawPrices(){const rows=priceRows.filter(r=>pf==='all'||r.b.id===pf);
  $('#ptable').innerHTML=`<thead><tr><th>المشروع</th><th>الدور</th><th>الوحدة</th><th>المساحة</th><th>كاش</th><th>بالتقسيط</th><th>المقدم 50%</th><th>قسط كل 3 شهور</th><th>المدة</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.b.name)}</td><td>${esc(r.f.name)}</td><td>${esc(r.u.det)}${r.u.ext?` <small>· ${esc(r.u.extName)} ${r.u.ext} م²</small>`:''}</td><td class="n">${r.u.area} م²</td><td class="n">${r.u.cash?egp(r.u.cash):'عند التواصل'}</td><td class="n">${egp(r.u.inst)}</td><td class="n">${egp(r.u.down)}</td><td class="n">${egp(r.u.q)}</td><td class="n">${r.u.months} شهر</td><td><button type="button" class="tbtn" data-k="${r.bi},${r.fi},${r.ui}">التفاصيل</button></td></tr>`).join('')}</tbody>`;
+ $('#mcards').innerHTML=rows.slice(0,mLim).map(r=>`<article class="mc"><div class="mc-h"><div><b>${esc(r.b.name)}</b><span>الدور ${esc(r.f.name)} · ${esc(r.u.det)}</span></div><span class="mc-a">${r.u.area}<small>م²</small></span></div>
+ ${r.u.ext?`<p class="mc-x">${esc(r.u.extName)} ${r.u.ext} م²</p>`:''}
+ <div class="mc-p"><div><span>كاش</span><b>${r.u.cash?egp(r.u.cash):'عند التواصل'}</b></div><div><span>بالتقسيط</span><b>${egp(r.u.inst)}</b></div></div>
+ <div class="mc-plan"><div><span>المقدم 50%</span><b>${egp(r.u.down)}</b></div><div><span>قسط كل 3 شهور</span><b>${egp(r.u.q)}</b></div><div><span>المدة</span><b>${r.u.months} شهر</b></div></div>
+ <button type="button" class="btn mc-b" data-k="${r.bi},${r.fi},${r.ui}">جدول الأقساط والتفاصيل</button></article>`).join('')+(rows.length>mLim?`<button type="button" class="btn line mc-more">اعرض ${Math.min(6,rows.length-mLim)} وحدات كمان (فاضل ${rows.length-mLim})</button>`:'');
  $('#pcount').textContent=`${rows.length} وحدة متاحة`}
 $('#pchips').innerHTML=[{id:'all',name:'كل المشروعات'}].concat(BUILDINGS.filter(b=>priceRows.some(r=>r.b===b))).map(b=>`<button type="button" data-p="${b.id}" aria-pressed="${b.id==='all'}">${esc(b.name)}</button>`).join('');
-$('#pchips').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;pf=t.dataset.p;document.querySelectorAll('#pchips button').forEach(x=>x.setAttribute('aria-pressed',x===t));drawPrices()});
-$('#ptable').addEventListener('click',e=>{const t=e.target.closest('.tbtn');if(!t)return;const[bi,fi,ui]=t.dataset.k.split(',').map(Number);cur.b=bi;cur.f=fi;openUnit(ui)});
+$('#pchips').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;pf=t.dataset.p;mLim=6;document.querySelectorAll('#pchips button').forEach(x=>x.setAttribute('aria-pressed',x===t));drawPrices()});
+const openRow=e=>{const t=e.target.closest('.tbtn,.mc-b');if(!t)return;const[bi,fi,ui]=t.dataset.k.split(',').map(Number);cur.b=bi;cur.f=fi;openUnit(ui)};$('#ptable').addEventListener('click',openRow);$('#mcards').addEventListener('click',e=>{if(e.target.closest('.mc-more')){mLim+=6;drawPrices();return}openRow(e)});
 drawPrices();
 
 /* lead form */
