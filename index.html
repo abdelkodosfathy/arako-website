@@ -79,15 +79,20 @@ h1{font-weight:700}h2{font-weight:600;font-size:clamp(34px,4.4vw,64px)}h3{font-w
 /* map */
 .mapsec{background:var(--white)}
 .mp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
-.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin-top:12px;color:var(--muted)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin:0 0 14px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
 #map{height:clamp(460px,70vh,660px);direction:ltr;background:#EFEDE9;z-index:1}
 #map .leaflet-tile-pane{filter:grayscale(1) sepia(.12) contrast(.92) brightness(1.06)}
-.pinw{position:relative;width:64px;height:64px}
-.pinw svg{width:64px;height:64px;overflow:visible;transition:transform .2s}
-.leaflet-marker-icon:hover .pinw svg,.leaflet-marker-icon:focus .pinw svg{transform:translateY(-4px)}
-.pinw b{position:absolute;top:-6px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ink);color:#fff;font:700 13px/24px var(--disp);text-align:center}
-.pinw.sold b{background:var(--sold)}.pinw.ok b{background:var(--gold)}
+.pinw{position:relative;width:56px;height:70px;display:flex;flex-direction:column;align-items:center}
+.pinw .pc{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(20,20,20,.28),inset 0 0 0 2.5px var(--pinc);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.pinw .pc svg{width:30px;height:30px;overflow:visible}
+.pinw::after{content:"";width:0;height:0;border-inline:7px solid transparent;border-top:9px solid var(--pinc);margin-top:-1px}
+.pinw b{position:absolute;top:-6px;inset-inline-start:-8px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--pinc);color:#fff;font:700 13px/26px var(--disp);text-align:center;box-shadow:0 0 0 2.5px #fff}
+.pinw.ok{--pinc:#141414}.pinw.ok b{background:#C9A35A;color:#141414}
+.pinw.sold{--pinc:var(--sold)}
+.pinw .nm{position:absolute;top:100%;margin-top:4px;white-space:nowrap;direction:rtl;font:600 12.5px var(--disp);color:var(--ink);background:#fff;padding:3px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.15);opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.leaflet-marker-icon:hover .pinw .pc,.leaflet-marker-icon:focus .pinw .pc{transform:translateY(-4px) scale(1.06)}
+.leaflet-marker-icon:hover .pinw .nm,.leaflet-marker-icon:focus .pinw .nm{opacity:1;transform:none}
 .dlabel{font:600 14px var(--disp);color:var(--ink);white-space:nowrap;direction:rtl;width:max-content!important;height:auto!important;letter-spacing:.02em;background:rgba(255,255,255,.85);padding:2px 10px}
 .card-pop .leaflet-popup-content-wrapper{border-radius:0;padding:0;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.2)}
 .card-pop .leaflet-popup-content{margin:0;width:260px!important;direction:rtl;font-family:"IBM Plex Sans Arabic",sans-serif}
@@ -397,6 +402,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 <section class="band mapsec" id="plan">
   <div class="wrap">
     <div class="shead"><h2 class="rv">اختار وحدتك من الخريطة</h2><p class="rv">قف على أي مشروع، اضغط على الكارت، واختار الدور من المجسم والوحدة من الرسم الهندسي.</p></div>
+    <div class="legend rv"><span><i style="background:#141414"></i>الرقم الدهبي = الوحدات المتاحة</span><span><i style="background:var(--sold)"></i>أحمر = مباع بالكامل (الرقم = عدد وحداته)</span></div>
     <div id="map" class="rv" role="region" aria-label="خريطة مشروعات أراكو في مدينة الشروق"></div>
     <div class="blist" id="blist" aria-label="أو اختار المشروع من القائمة"></div>
   </div>
@@ -927,8 +933,8 @@ if(window.L){
  new TileL({minZoom:13,maxZoom:17,maxNativeZoom:16,bounds,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  DISTRICTS.forEach(d=>L.marker([d.lat,d.lng],{icon:L.divIcon({className:'dlabel',html:esc(d.name)}),interactive:false,keyboard:false}).addTo(map));
  BUILDINGS.forEach((b,i)=>{const a=avail(b);
-  const m=L.marker([b.lat,b.lng],{title:`${b.name}، ${a?a+' وحدات متاحة':'مكتملة البيع'}`,riseOnHover:true,icon:L.divIcon({className:'',html:`<div class="pinw ${a?'ok':'sold'}">${pinIso()}<b>${a||'✕'}</b></div>`,iconSize:[64,64],iconAnchor:[32,58],popupAnchor:[0,-58]})}).addTo(map);
-  m.bindPopup(`<button class="bcard" type="button" data-b="${i}"><div class="im" style="background-image:url('${esc(b.cover)}')"></div><div class="bd"><b>${esc(b.name)}</b><span class="s">${esc(b.district)} · ${b.nf} أدوار · من ${egp(Math.min(...b.floors.flatMap(f=>f.units).filter(u=>u.cash).map(u=>u.cash)))} ج.م</span><span class="go"><span>${a?a+' وحدات متاحة':'مكتملة البيع'}</span><span>اختار الدور ←</span></span></div></button>`,{className:'card-pop',closeButton:false,autoPan:true,autoPanPadding:[24,24],maxWidth:260,minWidth:260});
+  const m=L.marker([b.lat,b.lng],{title:`${b.name}، ${a?a+' وحدات متاحة':'مكتملة البيع'}`,riseOnHover:true,icon:L.divIcon({className:'',html:`<div class="pinw ${a?'ok':'sold'}"><span class="pc">${pinIso()}</span><b>${a||b.floors.flatMap(f=>f.units).length}</b><span class="nm">${esc(b.name)}</span></div>`,iconSize:[56,70],iconAnchor:[28,62],popupAnchor:[0,-64]})}).addTo(map);
+  m.bindPopup(`<button class="bcard" type="button" data-b="${i}"><div class="im" style="background-image:url('${esc(b.cover)}')"></div><div class="bd"><b>${esc(b.name)}</b><span class="s">${esc(b.district)} · ${b.nf} أدوار · من ${egp(Math.min(...b.floors.flatMap(f=>f.units).filter(u=>u.cash).map(u=>u.cash)))} ج.م</span><span class="go"><span style="color:${a?'inherit':'var(--sold)'}">${a?a+' وحدات متاحة':'مكتملة البيع'}</span><span>اختار الدور ←</span></span></div></button>`,{className:'card-pop',closeButton:false,autoPan:true,autoPanPadding:[24,24],maxWidth:260,minWidth:260});
   m.on('mouseover',()=>m.openPopup());
   m.on('keypress',e=>{if(e.originalEvent.key==='Enter')openBuilding(i)});
  });
