@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أراكو للتطوير العقاري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, architectural — an architect's model table more than a sales brochure.
+   IDEA: every ARAKO building is shown twice — as a real photograph and as a line-drawn axonometric model on blank paper; the model is the interface (floors are clicked on it).
+   PICTURE: generated isometric wireframe / clay models + ARAKO's own photographs; plans as white lines on black.
+   COLOUR and TYPE: paper white, ink black, one gold accent; Alexandria for display, IBM Plex Sans Arabic for text.
+   LAYOUT: wide white bands, thin-line drawings, one dark panel for the apartment sheet. */
+:root{color-scheme:light;--paper:#F5F3EF;--white:#FFFFFF;--ink:#141414;--line:#1E1E1E;--muted:#66625C;--soft:#E7E3DC;--gold:#B8913F;--goldl:#E9D9B4;--ok:#2E8F57;--sold:#B8443A;--night:#0E0E0F;
+  --m:max(4.5vw,18px);--disp:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}p{margin:0}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-weight:700}h2{font-weight:600;font-size:clamp(34px,4.4vw,64px)}h3{font-weight:600;font-size:clamp(21px,1.8vw,26px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto}
+.band{padding:clamp(84px,10vw,160px) var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:#fff!important;font:600 16px var(--disp);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#333;color:#fff!important}.btn:active{transform:scale(.97)}
+.btn.gold{background:#C9A35A;color:#141414!important}.btn.gold:hover{background:#D9B672;color:#141414!important}
+.btn.line{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff!important}
+.lead{font-size:clamp(18px,1.4vw,20px);color:#2A2826;max-width:34em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,243,239,.96);display:flex;align-items:center;gap:28px;padding:10px var(--m);min-height:66px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px var(--disp);letter-spacing:.06em}
+.mark svg{width:30px;height:30px}
+.nav nav{display:flex;gap:26px;margin-inline-start:auto}
+.nav nav a{text-decoration:none;font-size:16px;color:#3A3835}.nav nav a:hover{color:var(--gold)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:920px){.nav nav{display:none}.nav .btn{margin-inline-start:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(28px,4vw,56px) var(--m) clamp(40px,5vw,72px);min-height:calc(100vh - 66px)}
+.hero h1{font-size:clamp(46px,5.6vw,92px);line-height:1.02}
+.hero h1 span{display:block}
+.hero .txt{display:grid;gap:28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .stats{display:flex;gap:clamp(22px,3vw,48px);flex-wrap:wrap;margin-top:8px}
+.hero .stats b{display:block;font:700 clamp(30px,2.6vw,42px)/1 var(--disp)}
+.hero .stats span{font-size:14px;color:var(--muted)}
+.model{position:relative}
+.model svg{width:100%;height:auto;display:block;overflow:visible}
+.model .photo{position:absolute;inset-inline-end:0;top:2%;width:26%;aspect-ratio:3/4;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.model .pcap{position:absolute;inset-inline-end:0;bottom:calc(2% - 26px);font-size:13px;color:var(--muted)}
+.drawn polygon,.drawn path,.drawn line,.drawn ellipse{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dim{font:500 12px "IBM Plex Sans Arabic";fill:var(--muted)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.model{order:-1}.model .photo{width:38%}}
+
+/* place */
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.statement{font:400 clamp(24px,2.3vw,33px)/1.5 var(--disp);margin-top:26px}
+.facts{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}
+.facts b{display:block;font:600 18px var(--disp)}.facts span{color:var(--muted)}
+.ph{margin:0;position:relative}.ph img{width:100%;object-fit:cover}
+.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.place{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* units */
+.urow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.55fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(40px,5vw,64px) 0}
+.urow+.urow{background:linear-gradient(var(--soft),var(--soft)) top/100% 1px no-repeat}
+.urow .ph img{aspect-ratio:4/3}
+.urow .mini svg{width:100%;height:auto}
+.urow p{margin-top:14px;color:#2A2826}
+.urow ul{margin:16px 0 0;padding-inline-start:18px}.urow li{margin:5px 0}.urow li::marker{color:var(--gold)}
+@media(max-width:900px){.urow{grid-template-columns:1fr 1fr}.urow .ph{grid-column:1/-1}}
+
+/* map */
+.mapsec{background:var(--white)}
+.mp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin-top:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+#map{height:clamp(460px,70vh,660px);direction:ltr;background:#EFEDE9;z-index:1}
+#map .leaflet-tile-pane{filter:grayscale(1) sepia(.12) contrast(.92) brightness(1.06)}
+.pinw{position:relative;width:64px;height:64px}
+.pinw svg{width:64px;height:64px;overflow:visible;transition:transform .2s}
+.leaflet-marker-icon:hover .pinw svg,.leaflet-marker-icon:focus .pinw svg{transform:translateY(-4px)}
+.pinw b{position:absolute;top:-6px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ink);color:#fff;font:700 13px/24px var(--disp);text-align:center}
+.pinw.sold b{background:var(--sold)}.pinw.ok b{background:var(--gold)}
+.dlabel{font:600 14px var(--disp);color:var(--ink);white-space:nowrap;direction:rtl;width:max-content!important;height:auto!important;letter-spacing:.02em;background:rgba(255,255,255,.85);padding:2px 10px}
+.card-pop .leaflet-popup-content-wrapper{border-radius:0;padding:0;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.card-pop .leaflet-popup-content{margin:0;width:260px!important;direction:rtl;font-family:"IBM Plex Sans Arabic",sans-serif}
+.bcard{all:unset;display:block;width:100%;cursor:pointer;box-sizing:border-box}
+.bcard .im{height:140px;background:var(--soft) center/cover}
+.bcard .bd{padding:12px 14px 14px;display:grid;gap:3px}
+.bcard b{font:600 19px var(--disp)}
+.bcard .s{color:var(--muted);font-size:14px}
+.bcard .go{margin-top:8px;display:flex;justify-content:space-between;align-items:center;font:600 14px var(--disp);border-top:1px solid var(--soft);padding-top:10px}
+.bcard:hover .go{color:var(--gold)}
+.blist{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.blist button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);font:500 15px "IBM Plex Sans Arabic";cursor:pointer}
+.blist button:hover{background:var(--soft)}.blist i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:8px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+@media(max-width:860px){.mp-head{grid-template-columns:1fr}}
+
+/* modal shell */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,20,20,.55)}
+.modal.on{display:flex}
+.sheet{width:min(1240px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;animation:pop .25s ease-out;background:var(--white)}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.x{position:absolute;inset-inline-end:14px;top:14px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}
+.x:hover{background:var(--soft)}
+.x.dk{background:#222;color:#fff}.x.dk:hover{background:#333}
+
+/* building sheet */
+.bs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:560px}
+.bs .side{padding:34px 34px 28px;background:var(--paper)}
+.bs .side h3{font-size:30px}
+.bs .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.bs .isob{margin-top:8px}
+.bs .isob svg{width:100%;height:auto;display:block;overflow:visible}
+.fl{cursor:pointer}
+.fl .fc{transition:fill .15s}
+.fl:hover .fc{fill:#F3EAD7}
+.fl.on .fc{fill:var(--goldl)}
+.fl.on .fc.top{fill:#F2E6C9}
+.fl.full .fc{fill:#E4E1DC}
+.fl.full.on .fc{fill:#D9D3C7}
+.fl:focus{outline:none}.fl:focus-visible .fc{stroke:var(--gold);stroke-width:2.2}
+.flbl{font-family:var(--disp);font-weight:600;fill:var(--ink)}
+.flbl.on{fill:var(--gold)}
+.flist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flist button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--white);color:var(--ink);font:500 14px "IBM Plex Sans Arabic";cursor:pointer}
+.flist button[aria-pressed=true]{background:var(--ink);color:#fff}
+.flist button.full{color:var(--muted);text-decoration:line-through}
+.bs .main{padding:70px 34px 28px}
+.fbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:8px 0 18px}
+.fbar b{font:600 22px var(--disp)}.fbar span{color:var(--muted);font-size:14px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--white);display:grid;outline:1px solid var(--soft);transition:outline-color .15s}
+.ucard:hover,.ucard:focus-visible{outline:2px solid var(--ink)}
+.ucard .th{height:340px;padding:14px;background:var(--paper);position:relative}
+.ucard .th svg{width:100%;height:100%}
+.ucard .lb{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ucard .lb b{font:600 16px var(--disp)}.ucard .lb small{display:block;color:var(--muted);font-size:13px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok)}.st.sold{color:var(--sold)}
+.hint2{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.bs{grid-template-columns:1fr}.bs .side,.bs .main{padding:24px 18px}.ucard .th{height:280px}}
+
+/* apartment sheet (dark) */
+.uv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(760px,calc(100vh - 32px));background:var(--night);color:#F2F0EC}
+.uv-photo{position:relative;background:#222 center/cover;min-height:320px}
+.uv-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.uv-photo .ov{position:absolute;z-index:1;inset:auto 0 0 0;padding:28px 30px}
+.uv-photo .nm{font:600 18px var(--disp);opacity:.9}
+.uv-photo .big{font:700 clamp(64px,8vw,128px)/.9 var(--disp);letter-spacing:-.03em;margin-top:6px}
+.uv-photo .big small{font-size:.4em;margin-inline-start:6px}
+.uv-photo .tl{position:absolute;z-index:1;top:24px;inset-inline-start:30px;display:grid;gap:2px;font-size:14px}
+.uv-photo .tl span{opacity:.7}
+.uv-panel{padding:26px 30px 22px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:14px}
+.uv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-inline-end:56px}
+.uv-head h3{font:700 clamp(28px,2.6vw,40px)/1 var(--disp);letter-spacing:-.01em}
+.uv-head .ar{font:700 clamp(28px,2.6vw,40px)/1 var(--disp)}
+.uv-sub{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#A9A49C;font-size:14px}
+.uv-sub b{color:#fff;font-weight:600}
+.tabs{display:inline-flex;gap:4px;background:#1C1C1E;border-radius:999px;padding:4px}
+.tabs button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#D6D1C8;font:600 13px "IBM Plex Sans Arabic";cursor:pointer}
+.tabs button[aria-selected=true]{background:#F2F0EC;color:#111}
+.stage{position:relative;height:min(46vh,460px);overflow:auto;background:#0A0A0B}
+.stage svg{width:100%;height:100%;display:block}
+.stage.zoom svg{width:170%;height:auto}
+.inv{filter:invert(1) hue-rotate(180deg) brightness(1.25) contrast(1.1)}
+.rp{fill:transparent;stroke:rgba(242,240,236,.55);stroke-width:2;stroke-dasharray:8 6;cursor:pointer;transition:fill .15s}
+.rg:hover .rp,.rg.on .rp{fill:rgba(184,145,63,.32);stroke:#E0C27E;stroke-dasharray:none}
+.rg:focus{outline:none}.rg:focus-visible .rp{stroke:#E0C27E;stroke-width:4}
+.tag2{pointer-events:none}.tag2 rect{fill:#F2F0EC}.tag2 text{fill:#111;font:700 26px "IBM Plex Sans Arabic"}
+.wall{fill:none;stroke:#F2F0EC}
+.rinfo{min-height:24px;font-size:15px;color:#DCD7CE}
+.rinfo b{color:#E0C27E;font-weight:600}
+.ustats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:14px;background:linear-gradient(#2A2A2C,#2A2A2C) top/100% 1px no-repeat}
+.ustats span{display:block;font-size:12.5px;color:#A9A49C}
+.ustats b{font:600 20px var(--disp)}
+.uact{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid #3A3A3D;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.arrows button:hover{background:#222}
+.uact .btn.line{color:#F2F0EC!important;box-shadow:inset 0 0 0 1.5px #F2F0EC}.uact .btn.line:hover{background:#F2F0EC;color:#141414!important}
+.rooms{display:none}
+@media(max-width:900px){.uv{grid-template-columns:1fr}.uv-photo{min-height:240px}.ustats{grid-template-columns:repeat(2,1fr)}.stage{height:62vh}.uv-head{padding-inline-end:0}}
+
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--white);color:var(--ink);font:500 15px "IBM Plex Sans Arabic";cursor:pointer}
+.pchips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tscroll{overflow-x:auto;margin-top:14px;background:var(--white)}
+.ptable{width:100%;border-collapse:collapse;font-size:15px}
+.ptable th{text-align:start;font-weight:600;font-size:13px;color:var(--muted);padding:14px 12px;background:var(--paper);white-space:nowrap}
+.ptable td{padding:13px 12px;background:linear-gradient(var(--soft),var(--soft)) bottom/100% 1px no-repeat;vertical-align:middle}
+.ptable td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+.ptable td small{color:var(--muted)}
+.ptable tr:hover td{background-color:#FBFAF7}
+.tbtn{min-height:38px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:600 13px var(--disp);cursor:pointer;white-space:nowrap}
+.tbtn:hover{background:var(--ink);color:#fff}
+.servs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.servs div{background:var(--white);padding:18px 20px;display:grid;gap:4px}.servs b{font:600 17px var(--disp)}.servs span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.servs{grid-template-columns:1fr}.ptable{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;background:linear-gradient(var(--soft),var(--soft)) bottom/100% 1px no-repeat}.stack td{display:flow-root;background:none;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.6em;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
+.dtag{position:absolute;top:10px;inset-inline-start:10px;background:var(--white);font-size:12px;padding:3px 10px;border-radius:999px;color:var(--muted)}
+.noplan{height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:20px}
+.noplan b{font:700 54px/1 var(--disp)}.noplan b small{font-size:.4em}.noplan span{color:var(--muted)}.noplan em{font-style:normal;font-weight:600;margin-top:6px}
+.np{height:100%;display:flex;align-items:center;justify-content:center;padding:10px}.np svg{max-height:100%}
+.dkiso polygon,.dkiso line,.dkiso ellipse{stroke:#D9D4CB}.dkiso .flbl{fill:#D9D4CB}.dkiso .flbl.on{fill:#E0C27E}
+.dkiso .on .fc{fill:#5B4A26!important}
+.pay2{background:#18181A;padding:16px 18px;display:grid;gap:10px}
+.ptog{display:inline-flex;gap:4px;background:#0E0E0F;border-radius:999px;padding:4px;justify-self:start}
+.ptog button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#BDB8AF;font:600 13px "IBM Plex Sans Arabic";cursor:pointer}
+.ptog button[aria-selected=true]{background:#C9A35A;color:#141414}
+.pbig{display:grid;gap:2px}.pbig span{font-size:13px;color:#A9A49C}.pbig b{font:700 28px var(--disp)}.pbig small{color:#C9C4BB;font-size:13.5px}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:0;max-height:150px;overflow:auto}
+.sched li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;background:linear-gradient(#2A2A2C,#2A2A2C) bottom/100% 1px no-repeat;font-size:14px}
+.sched b{font-variant-numeric:tabular-nums;font-weight:600}
+.pnote{font-size:12.5px;color:#8F8A82}
+.rinfo code{direction:ltr;display:inline-block;background:#1C1C1E;padding:1px 6px;font-size:12px}
+.uv-panel{grid-template-rows:auto auto auto auto auto auto auto}
+
+
+/* stellar-like landing */
+.nav{position:fixed;inset:0 0 auto 0;background:transparent;color:#fff;transition:background .25s,color .25s}
+.nav nav a{color:inherit;opacity:.9}.nav.solid{background:rgba(245,243,239,.97);color:var(--ink)}
+.nav.solid nav a{color:#3A3835}
+.hero2{position:relative;height:100vh;min-height:620px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:hz 22s ease-in-out infinite alternate}
+@keyframes hz{to{transform:scale(1.07)}}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,0) 80%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.65) 100%)}
+.hero2-in{position:relative;z-index:1;padding:0 var(--m) clamp(48px,8vh,96px);max-width:1100px;display:grid;gap:22px}
+.hero2 h1{font-size:clamp(50px,8.2vw,132px);line-height:1.08;font-weight:700}
+.hero2 p{font-size:clamp(18px,1.5vw,21px);max-width:34em;color:#F1EEE8}
+.hero2 .acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn.line.light{color:#fff!important;box-shadow:inset 0 0 0 1.5px #fff;background:rgba(0,0,0,.25)}.btn.line.light:hover{background:#fff;color:#141414!important}
+.intro{background:var(--white)}
+.big-st{font:400 clamp(28px,3.4vw,52px)/1.35 var(--disp);max-width:22em;letter-spacing:-.01em}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.shead p{color:var(--muted);max-width:30em;font-size:18px}
+.tlink{font:600 16px var(--disp);text-decoration:none}.tlink:hover{color:var(--gold)}
+.atiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.atile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:3/4;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.atile .im{position:absolute;inset:0;background:center/cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.atile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.62))}
+.atile:hover .im{transform:scale(1.06)}
+.atile .at{position:relative;z-index:1;padding:20px;display:grid;gap:4px}
+.atile b{font:600 24px var(--disp)}.atile .at span{font-size:14px;opacity:.9}
+.atile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.figs{background:var(--ink);color:#F2F0EC}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px}
+.fgrid div{padding:30px 0 34px;background:linear-gradient(#2E2E30,#2E2E30) top/100% 1px no-repeat;display:grid;gap:6px}
+.fgrid b{font:600 clamp(48px,5.6vw,88px)/1 var(--disp);letter-spacing:-.02em}
+.fgrid span{color:#A9A49C;font-size:16px}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px}
+.pcard .im{aspect-ratio:4/5;background:center/cover;transition:transform .5s;display:block}
+.pcard:hover .im{transform:scale(.985)}
+.pcard b{font:600 24px var(--disp);margin-top:6px}.pcard span{color:var(--muted)}
+.pcard:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.plansec{background:var(--white)}
+.plan-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.plan-grid .lead{margin:18px 0 26px}
+.pfacts{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pfacts b{display:block;font:600 34px var(--disp)}.pfacts span{color:var(--muted);font-size:15px}
+.alplan{margin:0;background:var(--paper);padding:20px;display:flex;justify-content:center}
+.alplan svg{width:auto;height:min(78vh,760px);max-width:100%}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about .ph img{aspect-ratio:4/5}
+.caps{list-style:none;padding:0;margin:26px 0 0}
+.caps li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;background:linear-gradient(var(--soft),var(--soft)) top/100% 1px no-repeat}
+.caps b{font:600 18px var(--disp)}.caps span{color:var(--muted);text-align:end}
+.cta{background:var(--white)}
+footer .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .fcols div{display:grid;gap:8px;align-content:start}
+footer .fcols a{text-decoration:none;color:var(--muted)}footer .fcols a:hover{color:var(--ink)}
+footer .fcols b{font:600 15px var(--disp);margin-bottom:4px}
+footer .word{font:800 clamp(64px,10vw,150px)/.85 var(--disp);letter-spacing:-.03em}
+footer p{color:var(--muted);margin-top:10px}
+@media(max-width:900px){.atile b{font-size:19px}.atile .at{padding:14px}.atiles{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.pcards{grid-template-columns:1fr}.plan-grid,.about{grid-template-columns:1fr}footer .fcols{grid-template-columns:1fr 1fr}.alplan svg{height:auto;width:100%}}
+
+/* finishing */
+.fin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:center}
+.fin dl{margin:28px 0 0;display:grid;gap:18px}.fin dt{font:600 20px var(--disp)}.fin dd{margin:4px 0 0;color:var(--muted)}
+.ba{position:relative;overflow:hidden;aspect-ratio:16/10;background:#222;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 0 0 var(--cut,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .l{position:absolute;bottom:14px;background:#fff;color:#111;padding:5px 12px;font-size:13px;font-weight:600;border-radius:999px}
+.ba .l.a{right:14px}.ba .l.b{left:14px}
+@media(max-width:860px){.fin{grid-template-columns:1fr}}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.why ol{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:0}
+.why li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:20px 0;background:linear-gradient(var(--soft),var(--soft)) top/100% 1px no-repeat;align-items:center}
+.why li svg{width:120px;height:72px}
+.why li b{display:block;font:600 20px var(--disp)}.why li span{color:var(--muted)}
+.why .ph img{aspect-ratio:4/5}
+@media(max-width:860px){.why{grid-template-columns:1fr}.why li{grid-template-columns:84px 1fr}.why li svg{width:84px}}
+
+/* pay */
+.pay{background:var(--ink);color:#F2F0EC}
+.pay .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pay .big{font:700 clamp(120px,17vw,250px)/.85 var(--disp);letter-spacing:-.04em;color:var(--gold)}
+.pay p{margin-top:16px;color:#C9C4BB;max-width:30em}
+.pay .btn{margin-top:26px;background:#F2F0EC;color:#111}
+@media(max-width:860px){.pay .wrap{grid-template-columns:1fr}}
+
+/* gallery */
+.gal-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.ctl{display:flex;gap:8px}
+.ctl button{color:var(--ink);width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:18px;cursor:pointer}
+.ctl button:hover{background:var(--ink);color:#fff}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(250px,28vw,400px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gal figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.phones{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:6px}
+.phones a{font:600 clamp(24px,2.3vw,34px) var(--disp);text-decoration:none;direction:ltr;display:inline-block}
+.phones a:hover{color:var(--gold)}
+.addr{margin-top:26px;display:grid;gap:4px;color:var(--muted)}.addr b{color:var(--ink)}
+form{display:grid;gap:16px;background:var(--white);padding:clamp(22px,3vw,40px)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--soft);border-radius:0;background:var(--paper);min-height:48px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+#formOut{font-weight:600;color:var(--ok)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{padding:clamp(64px,8vw,120px) var(--m) 28px;background:var(--white)}
+footer .word{font:800 clamp(84px,20vw,320px)/.82 var(--disp);letter-spacing:-.03em}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--muted)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.drawn *{stroke-dashoffset:0!important}html{scroll-behavior:auto}}
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body class="no-js">
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="أراكو للتطوير العقاري">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32 20 6l16 26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 32 20 19l8 13" fill="none" stroke="#B8913F" stroke-width="3"/></svg>
+    ARAKO
+  </a>
+  <nav aria-label="أقسام الموقع"><a href="#areas">المناطق</a><a href="#projects">المشروعات</a><a href="#prices">الأسعار والتقسيط</a><a href="#about">عن أراكو</a></nav>
+  <a class="btn gold" href="#contact">احجز معاينة</a>
+</header>
+
+<main id="top">
+<section class="hero2">
+  <img src="img/site-night.jpg" alt="عمارة أراكو بالليل بإضاءة الواجهة في مدينة الشروق">
+  <div class="hero2-in">
+    <h1 class="rv">بيتك الجاي في الشروق</h1>
+    <p class="rv">أراكو للتطوير العقاري: شقق ومحلات في 7 مشروعات بمدينة الشروق، بمقدم 50% والباقي على أقساط كل 3 شهور.</p>
+    <div class="acts rv"><a class="btn gold" href="#plan">اختار وحدتك من الخريطة</a><a class="btn line light" href="#prices">الأسعار والتقسيط</a></div>
+  </div>
+</section>
+
+<section class="band intro">
+  <div class="wrap"><p class="big-st rv">نبني الثقة.. نصنع المستقبل. من الحي الثالث شرق للمنطقة التاسعة، بنبني عمارات صغيرة بتشطيب راقي، ونسلّم في معادنا.</p></div>
+</section>
+
+<section class="band areas" id="areas">
+  <div class="wrap">
+    <div class="shead"><h2 class="rv">اكتشف مناطقنا</h2><p class="rv">اختار المنطقة وشوف الوحدات المتاحة فيها على الخريطة.</p></div>
+    <div class="atiles" id="atiles"></div>
+  </div>
+</section>
+
+<section class="band figs">
+  <div class="wrap">
+    <h2 class="rv">أراكو بالأرقام</h2>
+    <div class="fgrid rv" id="fgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="shead"><h2 class="rv">مشروعات مختارة</h2><a class="tlink rv" href="#plan">كل المشروعات على الخريطة ←</a></div>
+    <div class="pcards" id="pcards"></div>
+  </div>
+</section>
+
+<section class="band mapsec" id="plan">
+  <div class="wrap">
+    <div class="shead"><h2 class="rv">اختار وحدتك من الخريطة</h2><p class="rv">قف على أي مشروع، اضغط على الكارت، واختار الدور من المجسم والوحدة من الرسم الهندسي.</p></div>
+    <div id="map" class="rv" role="region" aria-label="خريطة مشروعات أراكو في مدينة الشروق"></div>
+    <div class="blist" id="blist" aria-label="أو اختار المشروع من القائمة"></div>
+  </div>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <div class="shead"><h2 class="rv">الأسعار وخطط التقسيط</h2><p class="rv">مقدم 50% والباقي على أقساط كل 3 شهور لمدة 12 أو 18 شهر، أو خصم لما تدفع كاش.</p></div>
+    <div class="pchips rv" id="pchips" role="group" aria-label="فلتر حسب المشروع"></div>
+    <p class="hint2" id="pcount"></p>
+    <div class="tscroll rv"><table class="ptable stack" id="ptable"></table></div>
+    <div class="servs rv">
+      <div><b>مصاريف الخدمات</b><span>حصة جراج 100,000 · حصة أسانسير 100,000 · عداد مياه 100,000 · عداد كهرباء 100,000 ج.م (المحلات: العدادات بس)</span></div>
+      <div><b>مواعيد التسليم</b><span>التسليم المتوقع خلال سنة، والتسليم النهائي خلال سنة ونص</span></div>
+    </div>
+    <p class="note">الأسعار من قائمة أسعار أراكو الحالية وممكن تتغير، والسعر النهائي بيتأكد وقت التعاقد.</p>
+  </div>
+</section>
+
+<section class="band plansec">
+  <div class="wrap plan-grid">
+    <div>
+      <h2 class="rv">فيلا 45 من الورق للواقع</h2>
+      <p class="lead rv">المسقط ده مرسوم من الرسومات الهندسية الحقيقية لفيلا 45، الدور الأول يمين الواجهة: 3 غرف نوم، 3 حمامات، استقبال وطعام، ومطبخ.</p>
+      <ul class="pfacts rv"><li><b>149 م²</b><span>مساحة داخلية</span></li><li><b>3</b><span>غرف نوم</span></li><li><b>50 م²</b><span>الاستقبال</span></li><li><b>8.6 م²</b><span>بلكونة</span></li></ul>
+      <a class="btn rv" href="#plan" id="openV45">شوف كل أدوار فيلا 45</a>
+    </div>
+    <figure class="alplan rv" id="alplan" aria-label="مسقط معماري لشقة في فيلا 45"></figure>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <figure class="ph rv"><img src="img/site-construction.jpg" alt="عمارة تحت الإنشاء في موقع التنفيذ"><figcaption>من موقع التنفيذ</figcaption></figure>
+    <div>
+      <h2 class="rv">بنستثمر في الناس قبل المباني</h2>
+      <p class="lead rv">فريق من المهندسين والفنيين بيتابع كل مشروع من أول الأساسات لحد التسليم، وبضمان على كل أعمالنا.</p>
+      <ul class="caps rv">
+        <li><b>جودة عالية في التنفيذ</b><span>أفضل الخامات وأحدث تقنيات البناء</span></li>
+        <li><b>تصميمات عصرية</b><span>بتجمع بين الجمال والوظيفة</span></li>
+        <li><b>الالتزام بالمواعيد</b><span>تسليم خلال سنة لسنة ونص</span></li>
+        <li><b>تشطيبات داخلية وخارجية</b><span>متشطب أو نصف تشطيب حسب اختيارك</span></li>
+        <li><b>ضمان شامل</b><span>وخدمة ما بعد البيع</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="rv">يلا نتكلم عن بيتك الجاي</h2>
+      <p class="lead rv">سيب بياناتك ونرد عليك بكل التفاصيل وخطة السداد المناسبة، أو ابعتلنا على واتساب.</p>
+      <div class="acts rv" style="margin-top:22px"><a class="btn gold" href="https://wa.me/201022211597" target="_blank" rel="noopener">كلمنا على واتساب</a><a class="btn line" href="https://www.facebook.com/people/%D8%A7%D8%B1%D8%A7%D9%83%D9%88-%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%89/61558640294623/" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></div>
+    </div>
+    <form id="lead" class="rv" novalidate>
+      <label>الاسم<input id="fName" autocomplete="name" required></label>
+      <label>رقم الموبايل<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phHint"><span class="hint" id="phHint">رقم مصري، مثال: 01012345678</span></label>
+      <label>المشروع<select id="fType"></select></label>
+      <label>رسالتك (اختياري)<textarea id="fMsg" rows="3"></textarea></label>
+      <button class="btn" type="submit">ابعت على واتساب</button>
+      <p id="formOut" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><div class="word">ARAKO</div><p>أراكو للتطوير العقاري<br>مدينة الشروق، القاهرة</p></div>
+    <div><b>المناطق</b><a href="#areas">الحي الثالث شرق</a><a href="#areas">الحي السابع</a><a href="#areas">المنطقة التاسعة</a><a href="#areas">منطقة الورش</a></div>
+    <div><b>الموقع</b><a href="#projects">المشروعات</a><a href="#prices">الأسعار والتقسيط</a><a href="#about">عن أراكو</a><a href="#contact">تواصل معنا</a></div>
+  </div>
+  <div class="row"><span>© 2026 أراكو للتطوير العقاري</span><span>خريطة: © OpenStreetMap contributors</span></div>
+</footer>
+
+<template id="alsrc"><svg viewBox="-700 -700 8800 28000" role="img" aria-label="مسقط الدور الأول يمين الواجهة في فيلا 45، مرسوم بـ ArchLang" font-family="IBM Plex Sans Arabic, sans-serif">
+<defs><pattern id="alpoche" patternUnits="userSpaceOnUse" width="347.43" height="347.43" patternTransform="rotate(45)"><rect width="347.43" height="347.43" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="347.43" stroke="#000000" stroke-width="29.93"/></pattern></defs>
+
+<g id="A-FLOR" inkscape:groupmode="layer" inkscape:label="A-FLOR">
+<polygon points="0,0 2050,0 2050,2650 0,2650" fill="#ffffff"/>
+<polygon points="2050,0 6250,0 6250,4080 2050,4080" fill="#ffffff"/>
+<polygon points="0,2650 2050,2650 2050,4080 3150,4080 3150,15750 1750,15750 1750,4400 0,4400" fill="#ffffff"/>
+<polygon points="0,4400 1750,4400 1750,7400 0,7400" fill="#ffffff"/>
+<polygon points="3150,4080 6950,4080 6950,7880 3150,7880" fill="#ffffff"/>
+<polygon points="3150,7880 7400,7880 7400,12570 3150,12570" fill="#ffffff"/>
+<polygon points="3150,12570 7400,12570 7400,15750 3150,15750" fill="#ffffff"/>
+<polygon points="1750,15750 5000,15750 5000,17200 1750,17200" fill="#ffffff"/>
+<polygon points="5000,15750 7400,15750 7400,17200 5000,17200" fill="#ffffff"/>
+<polygon points="0,17200 7400,17200 7400,24500 0,24500" fill="#ffffff"/>
+</g>
+<g id="A-FLOR-BALC" inkscape:groupmode="layer" inkscape:label="A-FLOR-BALC">
+<polygon points="3200,24500 7300,24500 7300,26600 3200,26600" fill="#ffffff"/>
+<polygon points="3200,24500 7300,24500 7300,26600 3200,26600" fill="none" stroke="#000000" stroke-width="30.88"/>
+<line x1="3200" y1="26600" x2="7300" y2="26600" stroke="#000000" stroke-width="30.88"/>
+<line x1="3456.56" y1="26343.44" x2="7043.44" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="3200" y1="26600" x2="3200" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="4566.67" y1="26600" x2="4566.67" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="5933.33" y1="26600" x2="5933.33" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="7300" y1="26600" x2="7300" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="3200" y1="24500" x2="3200" y2="26600" stroke="#000000" stroke-width="30.88"/>
+<line x1="3456.56" y1="24500" x2="3456.56" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="3200" y1="24500" x2="3456.56" y2="24500" stroke="#000000" stroke-width="30.88"/>
+<line x1="3200" y1="25550" x2="3456.56" y2="25550" stroke="#000000" stroke-width="30.88"/>
+<line x1="3200" y1="26600" x2="3456.56" y2="26600" stroke="#000000" stroke-width="30.88"/>
+<line x1="7300" y1="24500" x2="7300" y2="26600" stroke="#000000" stroke-width="30.88"/>
+<line x1="7043.44" y1="24500" x2="7043.44" y2="26343.44" stroke="#000000" stroke-width="30.88"/>
+<line x1="7300" y1="24500" x2="7043.44" y2="24500" stroke="#000000" stroke-width="30.88"/>
+<line x1="7300" y1="25550" x2="7043.44" y2="25550" stroke="#000000" stroke-width="30.88"/>
+<line x1="7300" y1="26600" x2="7043.44" y2="26600" stroke="#000000" stroke-width="30.88"/>
+<text x="5250" y="25459.14" font-size="454.33" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">بلكونة</text>
+<text x="5250" y="25958.89" font-size="386.18" fill="#000000" text-anchor="middle" dominant-baseline="central">8.6 m²</text>
+</g>
+<g id="A-FURN" inkscape:groupmode="layer" inkscape:label="A-FURN">
+<path d="M 2110,2767.5 L 2110,1312.5 A 22.5 22.5 0 0 1 2132.5,1290 L 4087.5,1290 A 22.5 22.5 0 0 1 4110,1312.5 L 4110,2767.5 A 22.5 22.5 0 0 1 4087.5,2790 L 2132.5,2790 A 22.5 22.5 0 0 1 2110,2767.5 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 2110,2767.5 L 2110,1312.5 A 22.5 22.5 0 0 1 2132.5,1290 L 2200,1290 L 2200,2790 L 2132.5,2790 A 22.5 22.5 0 0 1 2110,2767.5 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 2260,2602 L 2260,2188 A 108 108 0 0 1 2368,2080 L 2512,2080 A 108 108 0 0 1 2620,2188 L 2620,2602 A 108 108 0 0 1 2512,2710 L 2368,2710 A 108 108 0 0 1 2260,2602 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 2260,1892 L 2260,1478 A 108 108 0 0 1 2368,1370 L 2512,1370 A 108 108 0 0 1 2620,1478 L 2620,1892 A 108 108 0 0 1 2512,2000 L 2368,2000 A 108 108 0 0 1 2260,1892 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="2710,2745 2710,1335 3825,1335 4065,1575 4065,2745" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="2710,2745 2710,1335 2910,1335 2910,2745" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="3825,1335 4065,1575 3825,1575" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 6119,4020 L 4331,4020 A 6 6 0 0 1 4325,4014 L 4325,3426 A 6 6 0 0 1 4331,3420 L 6119,3420 A 6 6 0 0 1 6125,3426 L 6125,4014 A 6 6 0 0 1 6119,4020 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<line x1="6125" y1="3444" x2="4325" y2="3444" stroke="#000000" stroke-width="30.88"/>
+<line x1="5525" y1="4020" x2="5525" y2="3420" stroke="#000000" stroke-width="30.88"/>
+<line x1="4925" y1="4020" x2="4925" y2="3420" stroke="#000000" stroke-width="30.88"/>
+<line x1="6089" y1="3720" x2="5561" y2="3720" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="6023" y1="3930" x2="6023" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5891" y1="3930" x2="5891" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5759" y1="3930" x2="5759" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5627" y1="3930" x2="5627" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5489" y1="3720" x2="4961" y2="3720" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="5423" y1="3930" x2="5423" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5291" y1="3930" x2="5291" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5159" y1="3930" x2="5159" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="5027" y1="3930" x2="5027" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="4889" y1="3720" x2="4361" y2="3720" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="4823" y1="3930" x2="4823" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="4691" y1="3930" x2="4691" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="4559" y1="3930" x2="4559" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<line x1="4427" y1="3930" x2="4427" y2="3510" stroke="#000000" stroke-width="30.88"/>
+<path d="M 728.52,4460 L 1021.48,4460 A 23.52 23.52 0 0 1 1045,4483.52 L 1045,4604.48 A 23.52 23.52 0 0 1 1021.48,4628 L 728.52,4628 A 23.52 23.52 0 0 1 705,4604.48 L 705,4483.52 A 23.52 23.52 0 0 1 728.52,4460 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 875,5121.5 A 121.51 121.51 0 0 1 772.02,5064.48 A 373.97 373.97 0 0 1 772.02,4667.52 A 121.51 121.51 0 0 1 875,4610.5 A 121.51 121.51 0 0 1 977.98,4667.52 A 373.97 373.97 0 0 1 977.98,5064.48 A 121.51 121.51 0 0 1 875,5121.5 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 875,5083.1 A 91.53 91.53 0 0 1 797.01,5039.49 A 294.71 294.71 0 0 1 797.01,4730.91 A 91.53 91.53 0 0 1 875,4687.3 A 91.53 91.53 0 0 1 952.99,4730.91 A 294.71 294.71 0 0 1 952.99,5039.49 A 91.53 91.53 0 0 1 875,5083.1 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<line x1="807" y1="4642.83" x2="807" y2="4672.48" stroke="#000000" stroke-width="30.88"/>
+<line x1="943" y1="4642.83" x2="943" y2="4672.48" stroke="#000000" stroke-width="30.88"/>
+<circle cx="875" cy="4544" r="16" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<path d="M 125,6173 L 125,5627 A 27 27 0 0 1 152,5600 L 548,5600 A 27 27 0 0 1 575,5627 L 575,6173 A 27 27 0 0 1 548,6200 L 152,6200 A 27 27 0 0 1 125,6173 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 386,5672 A 120.17 120.17 0 0 1 485.79,5725.21 A 313.68 313.68 0 0 1 485.79,6074.79 A 120.17 120.17 0 0 1 386,6128 A 120.17 120.17 0 0 1 286.21,6074.79 A 313.68 313.68 0 0 1 286.21,5725.21 A 120.17 120.17 0 0 1 386,5672 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 386,5702.6 A 92.52 92.52 0 0 1 464.63,5746.37 A 291.54 291.54 0 0 1 464.63,6053.63 A 92.52 92.52 0 0 1 386,6097.4 A 92.52 92.52 0 0 1 307.37,6053.63 A 291.54 291.54 0 0 1 307.37,5746.37 A 92.52 92.52 0 0 1 386,5702.6 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<circle cx="176.75" cy="5900" r="15.75" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<line x1="176.75" y1="5900" x2="264.5" y2="5900" stroke="#000000" stroke-width="30.88"/>
+<circle cx="401.3" cy="5900" r="13.5" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<path d="M 125,7239 L 125,6411 A 36 36 0 0 1 161,6375 L 989,6375 A 36 36 0 0 1 1025,6411 L 1025,7239 A 36 36 0 0 1 989,7275 L 161,7275 A 36 36 0 0 1 125,7239 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 179,7203 L 179,6447 A 18 18 0 0 1 197,6429 L 953,6429 A 18 18 0 0 1 971,6447 L 971,7203 A 18 18 0 0 1 953,7221 L 197,7221 A 18 18 0 0 1 179,7203 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<line x1="198.09" y1="7201.91" x2="540" y2="6860" stroke="#000000" stroke-width="30.88"/>
+<line x1="198.09" y1="6448.09" x2="540" y2="6790" stroke="#000000" stroke-width="30.88"/>
+<line x1="951.91" y1="6448.09" x2="610" y2="6790" stroke="#000000" stroke-width="30.88"/>
+<line x1="951.91" y1="7201.91" x2="610" y2="6860" stroke="#000000" stroke-width="30.88"/>
+<circle cx="575" cy="6825" r="49.5" fill="none" stroke="#000000" stroke-width="30.88"/>
+<circle cx="575" cy="6825" r="18" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<path d="M 4322.5,4205 L 5777.5,4205 A 22.5 22.5 0 0 1 5800,4227.5 L 5800,6182.5 A 22.5 22.5 0 0 1 5777.5,6205 L 4322.5,6205 A 22.5 22.5 0 0 1 4300,6182.5 L 4300,4227.5 A 22.5 22.5 0 0 1 4322.5,4205 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 4322.5,4205 L 5777.5,4205 A 22.5 22.5 0 0 1 5800,4227.5 L 5800,4295 L 4300,4295 L 4300,4227.5 A 22.5 22.5 0 0 1 4322.5,4205 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 4488,4355 L 4902,4355 A 108 108 0 0 1 5010,4463 L 5010,4607 A 108 108 0 0 1 4902,4715 L 4488,4715 A 108 108 0 0 1 4380,4607 L 4380,4463 A 108 108 0 0 1 4488,4355 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 5198,4355 L 5612,4355 A 108 108 0 0 1 5720,4463 L 5720,4607 A 108 108 0 0 1 5612,4715 L 5198,4715 A 108 108 0 0 1 5090,4607 L 5090,4463 A 108 108 0 0 1 5198,4355 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="4345,4805 5755,4805 5755,5920 5515,6160 4345,6160" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="4345,4805 5755,4805 5755,5005 4345,5005" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="5755,5920 5515,6160 5515,5920" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 5004,7820 L 3216,7820 A 6 6 0 0 1 3210,7814 L 3210,7226 A 6 6 0 0 1 3216,7220 L 5004,7220 A 6 6 0 0 1 5010,7226 L 5010,7814 A 6 6 0 0 1 5004,7820 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<line x1="5010" y1="7244" x2="3210" y2="7244" stroke="#000000" stroke-width="30.88"/>
+<line x1="4410" y1="7820" x2="4410" y2="7220" stroke="#000000" stroke-width="30.88"/>
+<line x1="3810" y1="7820" x2="3810" y2="7220" stroke="#000000" stroke-width="30.88"/>
+<line x1="4974" y1="7520" x2="4446" y2="7520" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="4908" y1="7730" x2="4908" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="4776" y1="7730" x2="4776" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="4644" y1="7730" x2="4644" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="4512" y1="7730" x2="4512" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="4374" y1="7520" x2="3846" y2="7520" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="4308" y1="7730" x2="4308" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="4176" y1="7730" x2="4176" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="4044" y1="7730" x2="4044" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="3912" y1="7730" x2="3912" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="3774" y1="7520" x2="3246" y2="7520" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="3708" y1="7730" x2="3708" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="3576" y1="7730" x2="3576" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="3444" y1="7730" x2="3444" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<line x1="3312" y1="7730" x2="3312" y2="7310" stroke="#000000" stroke-width="30.88"/>
+<path d="M 4547.5,8005 L 6002.5,8005 A 22.5 22.5 0 0 1 6025,8027.5 L 6025,9982.5 A 22.5 22.5 0 0 1 6002.5,10005 L 4547.5,10005 A 22.5 22.5 0 0 1 4525,9982.5 L 4525,8027.5 A 22.5 22.5 0 0 1 4547.5,8005 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 4547.5,8005 L 6002.5,8005 A 22.5 22.5 0 0 1 6025,8027.5 L 6025,8095 L 4525,8095 L 4525,8027.5 A 22.5 22.5 0 0 1 4547.5,8005 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 4713,8155 L 5127,8155 A 108 108 0 0 1 5235,8263 L 5235,8407 A 108 108 0 0 1 5127,8515 L 4713,8515 A 108 108 0 0 1 4605,8407 L 4605,8263 A 108 108 0 0 1 4713,8155 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 5423,8155 L 5837,8155 A 108 108 0 0 1 5945,8263 L 5945,8407 A 108 108 0 0 1 5837,8515 L 5423,8515 A 108 108 0 0 1 5315,8407 L 5315,8263 A 108 108 0 0 1 5423,8155 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="4570,8605 5980,8605 5980,9720 5740,9960 4570,9960" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="4570,8605 5980,8605 5980,8805 4570,8805" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<polygon points="5980,9720 5740,9960 5740,9720" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 5004,12510 L 3216,12510 A 6 6 0 0 1 3210,12504 L 3210,11916 A 6 6 0 0 1 3216,11910 L 5004,11910 A 6 6 0 0 1 5010,11916 L 5010,12504 A 6 6 0 0 1 5004,12510 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<line x1="5010" y1="11934" x2="3210" y2="11934" stroke="#000000" stroke-width="30.88"/>
+<line x1="4410" y1="12510" x2="4410" y2="11910" stroke="#000000" stroke-width="30.88"/>
+<line x1="3810" y1="12510" x2="3810" y2="11910" stroke="#000000" stroke-width="30.88"/>
+<line x1="4974" y1="12210" x2="4446" y2="12210" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="4908" y1="12420" x2="4908" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="4776" y1="12420" x2="4776" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="4644" y1="12420" x2="4644" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="4512" y1="12420" x2="4512" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="4374" y1="12210" x2="3846" y2="12210" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="4308" y1="12420" x2="4308" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="4176" y1="12420" x2="4176" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="4044" y1="12420" x2="4044" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="3912" y1="12420" x2="3912" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="3774" y1="12210" x2="3246" y2="12210" stroke="#000000" stroke-width="30.88" stroke-dasharray="256.56 171.04"/>
+<line x1="3708" y1="12420" x2="3708" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="3576" y1="12420" x2="3576" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="3444" y1="12420" x2="3444" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<line x1="3312" y1="12420" x2="3312" y2="12000" stroke="#000000" stroke-width="30.88"/>
+<path d="M 6053.52,15810 L 6346.48,15810 A 23.52 23.52 0 0 1 6370,15833.52 L 6370,15954.48 A 23.52 23.52 0 0 1 6346.48,15978 L 6053.52,15978 A 23.52 23.52 0 0 1 6030,15954.48 L 6030,15833.52 A 23.52 23.52 0 0 1 6053.52,15810 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 6200,16471.5 A 121.51 121.51 0 0 1 6097.02,16414.48 A 373.97 373.97 0 0 1 6097.02,16017.52 A 121.51 121.51 0 0 1 6200,15960.5 A 121.51 121.51 0 0 1 6302.98,16017.52 A 373.97 373.97 0 0 1 6302.98,16414.48 A 121.51 121.51 0 0 1 6200,16471.5 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 6200,16433.1 A 91.53 91.53 0 0 1 6122.01,16389.49 A 294.71 294.71 0 0 1 6122.01,16080.91 A 91.53 91.53 0 0 1 6200,16037.3 A 91.53 91.53 0 0 1 6277.99,16080.91 A 294.71 294.71 0 0 1 6277.99,16389.49 A 91.53 91.53 0 0 1 6200,16433.1 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<line x1="6132" y1="15992.83" x2="6132" y2="16022.47" stroke="#000000" stroke-width="30.88"/>
+<line x1="6268" y1="15992.83" x2="6268" y2="16022.47" stroke="#000000" stroke-width="30.88"/>
+<circle cx="6200" cy="15894" r="16" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<path d="M 6702,15810 L 7248,15810 A 27 27 0 0 1 7275,15837 L 7275,16233 A 27 27 0 0 1 7248,16260 L 6702,16260 A 27 27 0 0 1 6675,16233 L 6675,15837 A 27 27 0 0 1 6702,15810 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 7203,16071 A 120.17 120.17 0 0 1 7149.79,16170.79 A 313.68 313.68 0 0 1 6800.21,16170.79 A 120.17 120.17 0 0 1 6747,16071 A 120.17 120.17 0 0 1 6800.21,15971.21 A 313.68 313.68 0 0 1 7149.79,15971.21 A 120.17 120.17 0 0 1 7203,16071 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 7172.4,16071 A 92.52 92.52 0 0 1 7128.63,16149.63 A 291.54 291.54 0 0 1 6821.37,16149.63 A 92.52 92.52 0 0 1 6777.6,16071 A 92.52 92.52 0 0 1 6821.37,15992.37 A 291.54 291.54 0 0 1 7128.63,15992.37 A 92.52 92.52 0 0 1 7172.4,16071 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<circle cx="6975" cy="15861.75" r="15.75" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<line x1="6975" y1="15861.75" x2="6975" y2="15949.5" stroke="#000000" stroke-width="30.88"/>
+<circle cx="6975" cy="16086.3" r="13.5" fill="#000000" stroke="#000000" stroke-width="30.88"/>
+<path d="M 125,21787 L 125,19913 A 63 63 0 0 1 188,19850 L 962,19850 A 63 63 0 0 1 1025,19913 L 1025,21787 A 63 63 0 0 1 962,21850 L 188,21850 A 63 63 0 0 1 125,21787 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 125,21787 L 125,21690 L 962,21690 A 63 63 0 0 1 1025,21753 L 1025,21787 A 63 63 0 0 1 962,21850 L 188,21850 A 63 63 0 0 1 125,21787 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 125,20010 L 125,19913 A 63 63 0 0 1 188,19850 L 962,19850 A 63 63 0 0 1 1025,19913 L 1025,19947 A 63 63 0 0 1 962,20010 L 125,20010 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 170,21642.3 L 170,21166.9 A 31.5 31.5 0 0 1 201.5,21135.4 L 273.5,21135.4 A 31.5 31.5 0 0 1 305,21166.9 L 305,21642.3 A 31.5 31.5 0 0 1 273.5,21673.8 L 201.5,21673.8 A 31.5 31.5 0 0 1 170,21642.3 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 170,21087.7 L 170,20612.3 A 31.5 31.5 0 0 1 201.5,20580.8 L 273.5,20580.8 A 31.5 31.5 0 0 1 305,20612.3 L 305,21087.7 A 31.5 31.5 0 0 1 273.5,21119.2 L 201.5,21119.2 A 31.5 31.5 0 0 1 170,21087.7 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 170,20533.1 L 170,20057.7 A 31.5 31.5 0 0 1 201.5,20026.2 L 273.5,20026.2 A 31.5 31.5 0 0 1 305,20057.7 L 305,20533.1 A 31.5 31.5 0 0 1 273.5,20564.6 L 201.5,20564.6 A 31.5 31.5 0 0 1 170,20533.1 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 321.2,21633.3 L 321.2,21175.9 A 40.5 40.5 0 0 1 361.7,21135.4 L 944,21135.4 A 40.5 40.5 0 0 1 984.5,21175.9 L 984.5,21633.3 A 40.5 40.5 0 0 1 944,21673.8 L 361.7,21673.8 A 40.5 40.5 0 0 1 321.2,21633.3 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 321.2,21078.7 L 321.2,20621.3 A 40.5 40.5 0 0 1 361.7,20580.8 L 944,20580.8 A 40.5 40.5 0 0 1 984.5,20621.3 L 984.5,21078.7 A 40.5 40.5 0 0 1 944,21119.2 L 361.7,21119.2 A 40.5 40.5 0 0 1 321.2,21078.7 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 321.2,20524.1 L 321.2,20066.7 A 40.5 40.5 0 0 1 361.7,20026.2 L 944,20026.2 A 40.5 40.5 0 0 1 984.5,20066.7 L 984.5,20524.1 A 40.5 40.5 0 0 1 944,20564.6 L 361.7,20564.6 A 40.5 40.5 0 0 1 321.2,20524.1 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+<path d="M 1425,21326 L 1425,20374 A 24 24 0 0 1 1449,20350 L 2001,20350 A 24 24 0 0 1 2025,20374 L 2025,21326 A 24 24 0 0 1 2001,21350 L 1449,21350 A 24 24 0 0 1 1425,21326 Z" fill="#ffffff" stroke="#000000" stroke-width="42.76"/>
+<path d="M 1485,21275.6 L 1485,20424.4 A 14.4 14.4 0 0 1 1499.4,20410 L 1950.6,20410 A 14.4 14.4 0 0 1 1965,20424.4 L 1965,21275.6 A 14.4 14.4 0 0 1 1950.6,21290 L 1499.4,21290 A 14.4 14.4 0 0 1 1485,21275.6 Z" fill="#ffffff" stroke="#000000" stroke-width="30.88"/>
+</g>
+<g id="A-WALL" inkscape:groupmode="layer" inkscape:label="A-WALL">
+<path d="M -125,-125 L 730,-125 L 730,125 L 125,125 L 125,2590 L 630,2590 L 630,2710 L 125,2710 L 125,4340 L 1810,4340 L 1810,5500 L 1690,5500 L 1690,4460 L 125,4460 L 125,7275 L 1690,7275 L 1690,6300 L 1810,6300 L 1810,7275 L 1875,7275 L 1875,9500 L 1625,9500 L 1625,7525 L -125,7525 Z M -125,17075 L 1625,17075 L 1625,10500 L 1875,10500 L 1875,17325 L 125,17325 L 125,24375 L 4350,24375 L 4350,24625 L -125,24625 Z M 1330,-125 L 3350,-125 L 3350,125 L 2110,125 L 2110,4020 L 2250,4020 L 2250,4140 L 1990,4140 L 1990,2710 L 1430,2710 L 1430,2590 L 1990,2590 L 1990,125 L 1330,125 Z M 2950,4020 L 6125,4020 L 6125,2640 L 6375,2640 L 6375,3955 L 7075,3955 L 7075,5230 L 6825,5230 L 6825,4205 L 6125,4205 L 6125,4140 L 3210,4140 L 3210,5530 L 3090,5530 L 3090,4140 L 2950,4140 Z M 3090,13720 L 3090,9730 L 3210,9730 L 3210,12510 L 7275,12510 L 7275,11030 L 7525,11030 L 7525,13560 L 7275,13560 L 7275,12630 L 3210,12630 L 3210,13720 Z M 3090,14620 L 3210,14620 L 3210,15690 L 7275,15690 L 7275,14760 L 7525,14760 L 7525,16180 L 7275,16180 L 7275,15810 L 5060,15810 L 5060,16080 L 4940,16080 L 4940,15810 L 3090,15810 Z M 3090,6430 L 3210,6430 L 3210,7820 L 6825,7820 L 6825,6730 L 7075,6730 L 7075,7755 L 7525,7755 L 7525,9430 L 7275,9430 L 7275,8005 L 6825,8005 L 6825,7940 L 3210,7940 L 3210,8830 L 3090,8830 Z M 4940,16880 L 5060,16880 L 5060,17140 L 7275,17140 L 7275,16780 L 7525,16780 L 7525,18300 L 7275,18300 L 7275,17260 L 4940,17260 Z M 4950,-125 L 6375,-125 L 6375,1440 L 6125,1440 L 6125,125 L 4950,125 Z M 6150,24375 L 7275,24375 L 7275,23700 L 7525,23700 L 7525,24625 L 6150,24625 Z M 7275,20100 L 7525,20100 L 7525,21900 L 7275,21900 Z" fill="url(#alpoche)" fill-rule="nonzero"/>
+<path d="M -125,-125 L 730,-125 L 730,125 L 125,125 L 125,2590 L 630,2590 L 630,2710 L 125,2710 L 125,4340 L 1810,4340 L 1810,5500 L 1690,5500 L 1690,4460 L 125,4460 L 125,7275 L 1690,7275 L 1690,6300 L 1810,6300 L 1810,7275 L 1875,7275 L 1875,9500 L 1625,9500 L 1625,7525 L -125,7525 Z M -125,17075 L 1625,17075 L 1625,10500 L 1875,10500 L 1875,17325 L 125,17325 L 125,24375 L 4350,24375 L 4350,24625 L -125,24625 Z M 1330,-125 L 3350,-125 L 3350,125 L 2110,125 L 2110,4020 L 2250,4020 L 2250,4140 L 1990,4140 L 1990,2710 L 1430,2710 L 1430,2590 L 1990,2590 L 1990,125 L 1330,125 Z M 2950,4020 L 6125,4020 L 6125,2640 L 6375,2640 L 6375,3955 L 7075,3955 L 7075,5230 L 6825,5230 L 6825,4205 L 6125,4205 L 6125,4140 L 3210,4140 L 3210,5530 L 3090,5530 L 3090,4140 L 2950,4140 Z M 3090,13720 L 3090,9730 L 3210,9730 L 3210,12510 L 7275,12510 L 7275,11030 L 7525,11030 L 7525,13560 L 7275,13560 L 7275,12630 L 3210,12630 L 3210,13720 Z M 3090,14620 L 3210,14620 L 3210,15690 L 7275,15690 L 7275,14760 L 7525,14760 L 7525,16180 L 7275,16180 L 7275,15810 L 5060,15810 L 5060,16080 L 4940,16080 L 4940,15810 L 3090,15810 Z M 3090,6430 L 3210,6430 L 3210,7820 L 6825,7820 L 6825,6730 L 7075,6730 L 7075,7755 L 7525,7755 L 7525,9430 L 7275,9430 L 7275,8005 L 6825,8005 L 6825,7940 L 3210,7940 L 3210,8830 L 3090,8830 Z M 4940,16880 L 5060,16880 L 5060,17140 L 7275,17140 L 7275,16780 L 7525,16780 L 7525,18300 L 7275,18300 L 7275,17260 L 4940,17260 Z M 4950,-125 L 6375,-125 L 6375,1440 L 6125,1440 L 6125,125 L 4950,125 Z M 6150,24375 L 7275,24375 L 7275,23700 L 7525,23700 L 7525,24625 L 6150,24625 Z M 7275,20100 L 7525,20100 L 7525,21900 L 7275,21900 Z" fill="none" stroke="#000000" stroke-width="74.83" stroke-linejoin="miter" stroke-miterlimit="4"/>
+</g>
+<g id="A-DOOR" inkscape:groupmode="layer" inkscape:label="A-DOOR">
+<polygon points="1875,10500 1875,9500 1625,9500 1625,10500" fill="none"/>
+<polygon points="1750,10500 2750,10500 2748.2,10440 1750,10440" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 2750,10500 A 1000 1000 0 0 0 1750,9500" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="630,2710 1430,2710 1430,2590 630,2590" fill="none"/>
+<polygon points="630,2650 630,1850 678,1851.44 678,2650" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 630,1850 A 800 800 0 0 1 1430,2650" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="2250,4140 2950,4140 2950,4020 2250,4020" fill="none"/>
+<polygon points="2250,4080 2250,3380 2292,3381.26 2292,4080" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 2250,3380 A 700 700 0 0 1 2950,4080" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="1690,5500 1690,6300 1810,6300 1810,5500" fill="none"/>
+<polygon points="1750,5500 950,5500 951.44,5548 1750,5548" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 950,5500 A 800 800 0 0 0 1750,6300" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="3090,5530 3090,6430 3210,6430 3210,5530" fill="none"/>
+<polygon points="3150,5530 4050,5530 4048.38,5584 3150,5584" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 4050,5530 A 900 900 0 0 1 3150,6430" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="3090,8830 3090,9730 3210,9730 3210,8830" fill="none"/>
+<polygon points="3150,8830 4050,8830 4048.38,8884 3150,8884" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 4050,8830 A 900 900 0 0 1 3150,9730" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="3090,13720 3090,14620 3210,14620 3210,13720" fill="none"/>
+<polygon points="3150,13720 4050,13720 4048.38,13774 3150,13774" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 4050,13720 A 900 900 0 0 1 3150,14620" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="4940,16080 4940,16880 5060,16880 5060,16080" fill="none"/>
+<polygon points="5000,16080 5800,16080 5798.56,16128 5000,16128" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<path d="M 5800,16080 A 800 800 0 0 1 5000,16880" fill="none" stroke="#000000" stroke-width="30.88"/>
+<polygon points="6150,24375 4350,24375 4350,24625 6150,24625" fill="none"/>
+<polygon points="6150,24575 5160,24575 5160,24512.5 6150,24512.5" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<polygon points="5745,24487.5 4755,24487.5 4755,24425 5745,24425" fill="#ffffff" stroke="#000000" stroke-width="55.59"/>
+<line x1="5002.5" y1="24456.25" x2="5497.5" y2="24456.25" stroke="#000000" stroke-width="42.76"/>
+<polygon points="5497.5,24456.25 5372.5,24487.5 5372.5,24425" fill="#000000" stroke="#000000" stroke-width="55.59"/>
+<polygon points="1875,15810 3090,15810 3090,15690 1875,15690" fill="none"/>
+<polygon points="1875,17260 4940,17260 4940,17140 1875,17140" fill="none"/>
+</g>
+<g id="A-GLAZ" inkscape:groupmode="layer" inkscape:label="A-GLAZ">
+<polygon points="3350,199.83 4950,199.83 4950,-199.83 3350,-199.83" fill="#ffffff"/>
+<line x1="3350" y1="125" x2="4950" y2="125" stroke="#000000" stroke-width="42.76"/>
+<line x1="3350" y1="-125" x2="4950" y2="-125" stroke="#000000" stroke-width="42.76"/>
+<line x1="3350" y1="31.25" x2="4950" y2="31.25" stroke="#000000" stroke-width="42.76"/>
+<line x1="3350" y1="-31.25" x2="4950" y2="-31.25" stroke="#000000" stroke-width="42.76"/>
+<polygon points="3300,-125 3300,-175 5000,-175 5000,-125" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="6050.17,1440 6050.17,2640 6449.83,2640 6449.83,1440" fill="#ffffff"/>
+<line x1="6125" y1="1440" x2="6125" y2="2640" stroke="#000000" stroke-width="42.76"/>
+<line x1="6375" y1="1440" x2="6375" y2="2640" stroke="#000000" stroke-width="42.76"/>
+<line x1="6218.75" y1="1440" x2="6218.75" y2="2640" stroke="#000000" stroke-width="42.76"/>
+<line x1="6281.25" y1="1440" x2="6281.25" y2="2640" stroke="#000000" stroke-width="42.76"/>
+<polygon points="6375,1390 6425,1390 6425,2690 6375,2690" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="6750.17,5230 6750.17,6730 7149.83,6730 7149.83,5230" fill="#ffffff"/>
+<line x1="6825" y1="5230" x2="6825" y2="6730" stroke="#000000" stroke-width="42.76"/>
+<line x1="7075" y1="5230" x2="7075" y2="6730" stroke="#000000" stroke-width="42.76"/>
+<line x1="6918.75" y1="5230" x2="6918.75" y2="6730" stroke="#000000" stroke-width="42.76"/>
+<line x1="6981.25" y1="5230" x2="6981.25" y2="6730" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7075,5180 7125,5180 7125,6780 7075,6780" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7200.17,9430 7200.17,11030 7599.83,11030 7599.83,9430" fill="#ffffff"/>
+<line x1="7275" y1="9430" x2="7275" y2="11030" stroke="#000000" stroke-width="42.76"/>
+<line x1="7525" y1="9430" x2="7525" y2="11030" stroke="#000000" stroke-width="42.76"/>
+<line x1="7368.75" y1="9430" x2="7368.75" y2="11030" stroke="#000000" stroke-width="42.76"/>
+<line x1="7431.25" y1="9430" x2="7431.25" y2="11030" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7525,9380 7575,9380 7575,11080 7525,11080" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7200.17,13560 7200.17,14760 7599.83,14760 7599.83,13560" fill="#ffffff"/>
+<line x1="7275" y1="13560" x2="7275" y2="14760" stroke="#000000" stroke-width="42.76"/>
+<line x1="7525" y1="13560" x2="7525" y2="14760" stroke="#000000" stroke-width="42.76"/>
+<line x1="7368.75" y1="13560" x2="7368.75" y2="14760" stroke="#000000" stroke-width="42.76"/>
+<line x1="7431.25" y1="13560" x2="7431.25" y2="14760" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7525,13510 7575,13510 7575,14810 7525,14810" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7200.17,18300 7200.17,20100 7599.83,20100 7599.83,18300" fill="#ffffff"/>
+<line x1="7275" y1="18300" x2="7275" y2="20100" stroke="#000000" stroke-width="42.76"/>
+<line x1="7525" y1="18300" x2="7525" y2="20100" stroke="#000000" stroke-width="42.76"/>
+<line x1="7368.75" y1="18300" x2="7368.75" y2="20100" stroke="#000000" stroke-width="42.76"/>
+<line x1="7431.25" y1="18300" x2="7431.25" y2="20100" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7525,18250 7575,18250 7575,20150 7525,20150" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7200.17,21900 7200.17,23700 7599.83,23700 7599.83,21900" fill="#ffffff"/>
+<line x1="7275" y1="21900" x2="7275" y2="23700" stroke="#000000" stroke-width="42.76"/>
+<line x1="7525" y1="21900" x2="7525" y2="23700" stroke="#000000" stroke-width="42.76"/>
+<line x1="7368.75" y1="21900" x2="7368.75" y2="23700" stroke="#000000" stroke-width="42.76"/>
+<line x1="7431.25" y1="21900" x2="7431.25" y2="23700" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7525,21850 7575,21850 7575,23750 7525,23750" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="730,199.83 1330,199.83 1330,-199.83 730,-199.83" fill="#ffffff"/>
+<line x1="730" y1="125" x2="1330" y2="125" stroke="#000000" stroke-width="42.76"/>
+<line x1="730" y1="-125" x2="1330" y2="-125" stroke="#000000" stroke-width="42.76"/>
+<line x1="730" y1="31.25" x2="1330" y2="31.25" stroke="#000000" stroke-width="42.76"/>
+<line x1="730" y1="-31.25" x2="1330" y2="-31.25" stroke="#000000" stroke-width="42.76"/>
+<polygon points="680,-125 680,-175 1380,-175 1380,-125" fill="none" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7200.17,16180 7200.17,16780 7599.83,16780 7599.83,16180" fill="#ffffff"/>
+<line x1="7275" y1="16180" x2="7275" y2="16780" stroke="#000000" stroke-width="42.76"/>
+<line x1="7525" y1="16180" x2="7525" y2="16780" stroke="#000000" stroke-width="42.76"/>
+<line x1="7368.75" y1="16180" x2="7368.75" y2="16780" stroke="#000000" stroke-width="42.76"/>
+<line x1="7431.25" y1="16180" x2="7431.25" y2="16780" stroke="#000000" stroke-width="42.76"/>
+<polygon points="7525,16130 7575,16130 7575,16830 7525,16830" fill="none" stroke="#000000" stroke-width="42.76"/>
+</g>
+<g id="A-ANNO-TEXT" inkscape:groupmode="layer" inkscape:label="A-ANNO-TEXT">
+<text x="1030" y="1169.65" font-size="801.75" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">حمام</text>
+<text x="1030" y="2051.57" font-size="587.95" fill="#444444" text-anchor="middle" dominant-baseline="central">5.4 m²</text>
+<text x="4780" y="725.14" font-size="454.33" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">نوم رئيسي</text>
+<text x="4780" y="1224.89" font-size="454.33" fill="#444444" text-anchor="middle" dominant-baseline="central">17.1 m²</text>
+<text x="2520" y="11074.14" font-size="454.33" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">طرقة</text>
+<text x="2520" y="11573.89" font-size="454.33" fill="#444444" text-anchor="middle" dominant-baseline="central">19.8 m²</text>
+<text x="875" y="4909.14" font-size="454.33" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">حمام</text>
+<text x="875" y="5408.89" font-size="454.33" fill="#444444" text-anchor="middle" dominant-baseline="central">5.3 m²</text>
+<text x="5050" y="6459.14" font-size="454.33" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">نوم</text>
+<text x="5050" y="6958.89" font-size="454.33" fill="#444444" text-anchor="middle" dominant-baseline="central">14.4 m²</text>
+<text x="5275" y="10791.31" font-size="685.94" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">نوم</text>
+<text x="5275" y="11545.85" font-size="587.95" fill="#444444" text-anchor="middle" dominant-baseline="central">19.9 m²</text>
+<text x="5912.5" y="13522.65" font-size="801.75" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">مطبخ</text>
+<text x="5912.5" y="14404.58" font-size="587.95" fill="#444444" text-anchor="middle" dominant-baseline="central">13.5 m²</text>
+<text x="3380" y="16319.65" font-size="801.75" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">طعام</text>
+<text x="3380" y="17201.58" font-size="587.95" fill="#444444" text-anchor="middle" dominant-baseline="central">4.7 m²</text>
+<text x="6200" y="16319.65" font-size="801.75" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">حمام</text>
+<text x="6200" y="17201.58" font-size="587.95" fill="#444444" text-anchor="middle" dominant-baseline="central">3.5 m²</text>
+<text x="4810" y="20689.65" font-size="801.75" fill="#000000" text-anchor="middle" dominant-baseline="central" font-weight="600">استقبال</text>
+<text x="4810" y="21571.58" font-size="587.95" fill="#444444" text-anchor="middle" dominant-baseline="central">54.0 m²</text>
+</g>
+<g><rect x="-125" y="27936.25" width="2500" height="374.15" fill="#000000"/><rect x="2375" y="27936.25" width="2500" height="374.15" fill="none" stroke="#000000" stroke-width="42.76"/><text x="-125" y="28844.9" font-size="534.5" fill="#000000" text-anchor="start" dominant-baseline="central">0</text><text x="4875" y="28844.9" font-size="534.5" fill="#000000" text-anchor="middle" dominant-baseline="central">5 m</text></g>
+</svg></template>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="tiles.js"></script>
+<script>
+{
+document.body.classList.remove('no-js');
+const WA='201022211597';
+const $=s=>document.querySelector(s);
+const egp=n=>n==null?'—':Number(n).toLocaleString('en-US');
+const addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x};
+const fmtD=d=>d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- isometric drawing kit ---------- */
+const C=Math.cos(Math.PI/6),S=.5;
+const iso=(x,y,z=0)=>[(x-y)*C,(x+y)*S-z];
+const pts=a=>a.map(p=>iso(...p).map(v=>v.toFixed(2)).join(',')).join(' ');
+const box=(x0,y0,z0,x1,y1,z1)=>({top:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],right:[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],front:[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]]});
+const SW='vector-effect="non-scaling-stroke"';
+/* building: w along x (right face), d along y (front face). floors clickable when opt.interactive */
+function buildIso(o){
+ const {w,d,floors,h=3.2,sel=-1,full=[],interactive=false,labels=false,trees=true,photoGap=0}=o;
+ let out='',dl=0;const D=()=>`style="--d:${(dl+=.05).toFixed(2)}s"`;
+ const L=(p,cls='')=>`<polygon class="${cls}" points="${pts(p)}" ${SW} ${D()}/>`;
+ // ground plate
+ out+=`<g fill="none" stroke="#9C978F" stroke-width=".8">${L([[-4,-4,0],[w+4,-4,0],[w+4,d+6,0],[-4,d+6,0]])}`;
+ for(let k=1;k<4;k++)out+=`<line x1="${iso(-4,d+6-k*1.4)[0]}" y1="${iso(-4,d+6-k*1.4)[1]}" x2="${iso(w+4,d+6-k*1.4)[0]}" y2="${iso(w+4,d+6-k*1.4)[1]}" ${SW} ${D()} stroke-dasharray="2 3"/>`;
+ out+='</g>';
+ if(trees){out+='<g fill="none" stroke="#7E796F" stroke-width=".9">';[[-2,d+3],[w+2.2,d*.25],[w+2.2,d*.65],[w*.15,d+4.5],[w*.85,d+4.5]].forEach(([x,y])=>{const[a,b]=iso(x,y,0),[c,e]=iso(x,y,3.2);out+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" ${SW} ${D()}/><ellipse cx="${c}" cy="${e-1.2}" rx="1.6" ry="1.9" ${SW} ${D()}/>`});out+='</g>'}
+ for(let f=0;f<floors;f++){
+  const z0=f*h,z1=z0+h,B=box(0,0,z0,w,d,z1),isTop=f===floors-1;
+  const cls=`fl${f===sel?' on':''}${full[f]?' full':''}`;
+  out+=`<g class="${interactive?cls:''}" data-f="${f}" ${interactive?`tabindex="0" role="button" aria-label="الدور ${o.names?o.names[f]:f}"`:''}>`;
+  out+=`<g stroke="#1E1E1E" stroke-width="1.1" stroke-linejoin="round">${L(B.right,'fc')}${L(B.front,'fc')}${isTop?L(B.top,'fc top'):''}</g>`;
+  // windows
+  out+='<g fill="none" stroke="#1E1E1E" stroke-width=".7">';
+  const nf=Math.max(2,Math.round(w/3.4)),nr=Math.max(3,Math.round(d/4));
+  for(let i=0;i<nf;i++){const x=(i+.5)*w/nf;out+=L([[x-.7,d,z0+.9],[x+.7,d,z0+.9],[x+.7,d,z0+2.4],[x-.7,d,z0+2.4]])}
+  for(let i=0;i<nr;i++){const y=(i+.5)*d/nr;out+=L([[w,y-.6,z0+.9],[w,y+.6,z0+.9],[w,y+.6,z0+2.4],[w,y-.6,z0+2.4]])}
+  out+='</g>';
+  // balconies on front
+  if(f>0){const bx0=w*.12,bx1=w*.46,bd=1.3,b2x0=w*.56,b2x1=w*.9;
+   [[bx0,bx1],[b2x0,b2x1]].forEach(([a,b])=>{const sl=box(a,d,z0,b,d+bd,z0+.22),rl=[[a,d+bd,z0+.22],[b,d+bd,z0+.22],[b,d+bd,z0+1.1],[a,d+bd,z0+1.1]];
+    out+=`<g stroke="#1E1E1E" stroke-width=".9" class="${interactive?'':''}">${L(sl.top,'fc')}${L(sl.front,'fc')}${L(sl.right,'fc')}<polygon points="${pts(rl)}" fill="rgba(255,255,255,.55)" ${SW} ${D()}/></g>`})}
+  out+='</g>';
+  if(labels){const[a,b]=iso(w,0,z0+h*.55),[c,e]=iso(w+5,-1,z0+h*.55);out+=`<g class="lb"><line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="#9C978F" stroke-width=".8" ${SW}/><text class="flbl${f===sel?' on':''}" x="${c+1}" y="${e+.9}" font-size="2.4" text-anchor="start" direction="ltr">${esc(o.names?'الدور '+o.names[f]:'')}</text></g>`}
+ }
+ // roof room + parapet
+ const zt=floors*h;const rr=box(w*.62,d*.08,zt,w*.92,d*.3,zt+2.4);
+ out+=`<g stroke="#1E1E1E" stroke-width="1" fill="#fff">${L(rr.right)}${L(rr.front)}${L(rr.top)}</g>`;
+ // dimension line along front
+ const[a1,b1]=iso(0,d+2.6),[a2,b2]=iso(w,d+2.6);
+ out+=`<g stroke="#9C978F" stroke-width=".7"><line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" ${SW} ${D()}/><line x1="${a1}" y1="${b1-1}" x2="${a1}" y2="${b1+1}" ${SW}/><line x1="${a2}" y1="${b2-1}" x2="${a2}" y2="${b2+1}" ${SW}/></g>`;
+ return out}
+function isoSVG(o,cls=''){const w=o.w,d=o.d,H=o.floors*(o.h||3.2)+3;
+ const xs=[iso(-5,d+7)[0],iso(w+5,-5)[0]+(o.labels?20:0)],ys=[iso(-5,-5,H)[1]-2,iso(w+5,d+7)[1]+2];
+ const vb=`${xs[0]-2} ${ys[0]} ${xs[1]-xs[0]+4} ${ys[1]-ys[0]}`;
+ return `<svg viewBox="${vb}" class="${cls}" role="img" aria-label="${esc(o.alt||'مجسم معماري خطي')}"><g fill="#fff">${buildIso(o)}</g></svg>`}
+/* small shapes for unit types */
+function villaIso(){let s='';const B=box(0,0,0,10,8,3.4),B2=box(1,1,3.4,9,7,6.6),R=box(2,2,6.6,6,5,8.2);
+ [B,B2,R].forEach(b=>{s+=`<g stroke="#1E1E1E" stroke-width="1.1" fill="#fff">${['right','front','top'].map(k=>`<polygon points="${pts(b[k])}" ${SW}/>`).join('')}</g>`});
+ s+='<g fill="none" stroke="#1E1E1E" stroke-width=".7">';[2,5,8].forEach(x=>{s+=`<polygon points="${pts([[x-.7,8,.8],[x+.7,8,.8],[x+.7,8,2.6],[x-.7,8,2.6]])}" ${SW}/><polygon points="${pts([[x-.5,7,4.2],[x+.5,7,4.2],[x+.5,7,5.8],[x-.5,7,5.8]])}" ${SW}/>`});s+='</g>';
+ s+=`<polygon points="${pts([[-3,-3,0],[13,-3,0],[13,12,0],[-3,12,0]])}" fill="none" stroke="#9C978F" stroke-width=".8" ${SW}/>`;
+ return `<svg viewBox="-14 -12 30 24" role="img" aria-label="مجسم خطي لفيلا"><g>${s}</g></svg>`.replace('viewBox="-14 -12 30 24"',`viewBox="${iso(-3,12)[0]-1} ${iso(0,0,8.4)[1]-1} ${iso(13,-3)[0]-iso(-3,12)[0]+2} ${iso(13,12)[1]-iso(0,0,8.4)[1]+2}"`)}
+function shopIso(){let s='';const B=box(0,0,0,16,7,5.2);
+ s+=`<polygon points="${pts([[-3,-3,0],[19,-3,0],[19,11,0],[-3,11,0]])}" fill="none" stroke="#9C978F" stroke-width=".8" ${SW}/>`;
+ s+=`<g stroke="#1E1E1E" stroke-width="1.1" fill="#fff">${['right','front','top'].map(k=>`<polygon points="${pts(B[k])}" ${SW}/>`).join('')}</g><g fill="none" stroke="#1E1E1E" stroke-width=".7">`;
+ [2.5,8,13.5].forEach(x=>{s+=`<polygon points="${pts([[x-2,7,0],[x+2,7,0],[x+2,7,3.4],[x-2,7,3.4]])}" ${SW}/>`;for(let k=1;k<5;k++)s+=`<line x1="${iso(x-2,7,k*.68)[0]}" y1="${iso(x-2,7,k*.68)[1]}" x2="${iso(x+2,7,k*.68)[0]}" y2="${iso(x+2,7,k*.68)[1]}" ${SW}/>`});
+ s+=`<polygon points="${pts([[0,7,4],[16,7,4],[16,7,4.8],[0,7,4.8]])}" ${SW}/></g>`;
+ return `<svg viewBox="${iso(-3,11)[0]-1} ${iso(0,0,5.4)[1]-1} ${iso(19,-3)[0]-iso(-3,11)[0]+2} ${iso(19,11)[1]-iso(0,0,5.4)[1]+2}" role="img" aria-label="مجسم خطي لمبنى محلات"><g>${s}</g></svg>`}
+const pinIso=()=>`<svg viewBox="-12 -18 24 26"><g stroke="#141414" stroke-width="1.2" fill="#fff" stroke-linejoin="round">${(()=>{const B=box(0,0,0,7,6,9);return['right','front','top'].map(k=>`<polygon points="${pts(B[k])}"/>`).join('')})()}</g><g stroke="#141414" stroke-width=".7">${[2.4,5,7.6].map(z=>`<line x1="${iso(0,6,z)[0]}" y1="${iso(0,6,z)[1]}" x2="${iso(7,6,z)[0]}" y2="${iso(7,6,z)[1]}"/><line x1="${iso(7,0,z)[0]}" y1="${iso(7,0,z)[1]}" x2="${iso(7,6,z)[0]}" y2="${iso(7,6,z)[1]}"/>`).join('')}</g></svg>`;
+
+/* ---------- data: عدّل هنا ----------
+   lat/lng: مكان العمارة (تقريبي) — cover: صورة العمارة من برّه
+   w/d/floors: أبعاد المجسم (متر) — plan: صورة الرسم الهندسي — plan3d: صورة الـ 3D (لو مش موجودة بيتولد مجسم كلاي تلقائي)
+   sold: true مباعة / false متاحة */
+const r=(n,x1,y1,x2,y2,f)=>({n,p:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],f});
+const P=(n,p,f)=>({n,p,f});
+/* unit types, metres, north (بحري) at top */
+const TYPES={
+ A:{w:14,h:12,beds:3,rooms:[
+  r('ريسبشن',0,0,8,5.5,'sofa'),r('بلكونة',0,-1.4,5,0,'bal'),r('نوم رئيسية',8,0,11.8,4.5,'bed2'),r('حمام رئيسي',11.8,0,14,2.4,'wc'),r('دريسنج',11.8,2.4,14,4.5),
+  P('طرقة',[[4,5.5],[8,5.5],[8,4.5],[10,4.5],[10,7.5],[4,7.5]]),r('سفرة',0,5.5,4,8,'table'),r('مطبخ',0,8,4,12,'kit'),
+  P('مدخل',[[4,7.5],[8,7.5],[8,12],[5.6,12],[5.6,9.6],[4,9.6]]),r('حمام ضيوف',4,9.6,5.6,12,'wc'),
+  r('حمام',10,4.5,12,7.5,'wc'),r('غسيل',12,4.5,14,7.5),r('نوم 2',8,7.5,11,12,'bed1'),r('نوم 3',11,7.5,14,12,'bed1')]},
+ B:{w:11,h:11,beds:2,rooms:[
+  r('ريسبشن',0,0,6.5,5,'sofa'),r('بلكونة',0,-1.3,4,0,'bal'),r('نوم رئيسية',6.5,0,11,4,'bed2'),r('حمام',8.5,4,11,6.5,'wc'),
+  P('طرقة',[[3.5,5],[6.5,5],[6.5,4],[8.5,4],[8.5,6.5],[3.5,6.5]]),r('مطبخ',0,5,3.5,9,'kit'),r('غسيل',0,9,3.5,11),
+  r('مدخل',3.5,6.5,6,11),P('نوم 2',[[6,6.5],[8.5,6.5],[8.5,6.5],[11,6.5],[11,11],[6,11]],'bed1')]}
+};
+const area=p=>{let a=0;for(let i=0;i<p.length;i++){const[x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];a+=x1*y2-x2*y1}return Math.abs(a/2)};
+const bbox=p=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)}};
+for(const k in TYPES){const t=TYPES[k];t.net=Math.round(t.rooms.reduce((s,q)=>s+area(q.p),0));t.gross=Math.round(t.net*1.18)}
+const V45={"v45-f0-right":{"w":872,"h":1562,"net":150,"ext":45,"gross":173,"rooms":[{"n":"نوم","p":[[508,60],[650,60],[650,195],[508,195]],"d":"4.00 × 2.87","a":11.5,"x":false,"k":"room"},{"n":"حمام","p":[[402,60],[495,60],[495,195],[402,195]],"d":"1.85 × 2.45","a":4.5,"x":false,"k":"wet"},{"n":"طرقة","p":[[402,197],[650,197],[650,245],[545,245],[545,590],[495,590],[495,330],[402,330]],"d":null,"a":12,"x":true,"k":"hall"},{"n":"نوم","p":[[548,248],[715,248],[715,430],[548,430]],"d":"3.50 × 4.10","a":14.3,"x":false,"k":"room"},{"n":"حمام","p":[[408,330],[495,330],[495,500],[408,500]],"d":"1.52 × 2.76","a":4.2,"x":false,"k":"wet"},{"n":"نوم","p":[[548,432],[715,432],[715,625],[548,625]],"d":"3.50 × 3.98","a":13.9,"x":false,"k":"room"},{"n":"مطبخ","p":[[572,632],[765,632],[765,785],[572,785]],"d":"4.06 × 3.00","a":12.2,"x":false,"k":"wet"},{"n":"حمام ضيوف","p":[[625,787],[765,787],[765,835],[625,835]],"d":"2.76 × 1.20","a":3.3,"x":true,"k":"wet"},{"n":"استقبال","p":[[502,838],[800,838],[800,1280],[502,1280]],"d":"6.30 × 9.83","a":61.9,"x":false,"k":"room"},{"n":"بهو المدخل","p":[[383,1000],[500,1000],[500,1255],[383,1255]],"d":"2.50 × 5.00","a":12.5,"x":true,"k":"hall"},{"n":"جنينة","p":[[345,1290],[800,1290],[800,1465],[345,1500]],"d":null,"a":45,"x":true,"k":"out"}]},"v45-f0-left":{"w":872,"h":1562,"net":148,"ext":60,"gross":170,"rooms":[{"n":"نوم","p":[[262,60],[445,60],[445,200],[262,200]],"d":"3.96 × 2.87","a":11.4,"x":false,"k":"room"},{"n":"حمام","p":[[448,60],[545,60],[545,200],[448,200]],"d":"1.85 × 2.45","a":4.5,"x":false,"k":"wet"},{"n":"طرقة","p":[[425,202],[545,202],[545,330],[478,330],[478,610],[425,610]],"d":null,"a":11,"x":true,"k":"hall"},{"n":"نوم","p":[[265,258],[425,258],[425,430],[265,430]],"d":"3.31 × 3.60","a":11.9,"x":false,"k":"room"},{"n":"حمام","p":[[478,330],[548,330],[548,505],[478,505]],"d":"1.52 × 2.76","a":4.2,"x":false,"k":"wet"},{"n":"نوم","p":[[242,432],[425,432],[425,620],[242,620]],"d":"3.85 × 3.98","a":15.3,"x":false,"k":"room"},{"n":"مطبخ","p":[[232,625],[445,625],[445,772],[232,772]],"d":"4.06 × 3.00","a":12.2,"x":false,"k":"wet"},{"n":"حمام ضيوف","p":[[232,775],[440,775],[440,830],[232,830]],"d":"2.76 × 1.20","a":3.3,"x":true,"k":"wet"},{"n":"استقبال","p":[[230,835],[528,835],[528,1295],[230,1295]],"d":"6.30 × 9.83","a":61.9,"x":false,"k":"room"},{"n":"بهو المدخل","p":[[528,1010],[650,1010],[650,1265],[528,1265]],"d":"2.48 × 5.00","a":12.4,"x":true,"k":"hall"},{"n":"جنينة","p":[[65,865],[228,865],[228,1300],[690,1300],[690,1495],[30,1500]],"d":null,"a":60,"x":true,"k":"out"}]},"v45-f1-right":{"w":868,"h":1557,"net":149,"ext":8,"gross":171,"rooms":[{"n":"نوم رئيسي","p":[[492,120],[660,120],[660,262],[492,262]],"d":"4.00 × 3.88","a":15.5,"x":false,"k":"room"},{"n":"حمام رئيسي","p":[[398,120],[487,120],[487,238],[398,238]],"d":"1.85 × 2.45","a":4.5,"x":false,"k":"wet"},{"n":"طرقة","p":[[398,240],[490,240],[490,262],[660,262],[660,296],[533,296],[533,385],[548,385],[548,555],[487,555],[487,383],[398,383]],"d":null,"a":14,"x":true,"k":"hall"},{"n":"نوم","p":[[535,298],[700,298],[700,455],[535,455]],"d":"3.60 × 3.60","a":13.0,"x":false,"k":"room"},{"n":"حمام","p":[[405,383],[487,383],[487,555],[405,555]],"d":"1.52 × 2.76","a":4.2,"x":false,"k":"wet"},{"n":"نوم","p":[[548,480],[735,480],[735,688],[548,688]],"d":"3.89 × 4.49","a":17.5,"x":false,"k":"room"},{"n":"مطبخ","p":[[568,690],[762,690],[762,830],[568,830]],"d":"4.06 × 3.00","a":12.2,"x":false,"k":"wet"},{"n":"حمام ضيوف","p":[[615,832],[760,832],[760,892],[615,892]],"d":"2.35 × 1.19","a":2.8,"x":true,"k":"wet"},{"n":"طعام","p":[[528,895],[795,895],[795,990],[528,990]],"d":"5.77 × 2.20","a":12.7,"x":true,"k":"room"},{"n":"استقبال","p":[[445,905],[528,905],[528,990],[795,990],[795,1315],[445,1315]],"d":"7.36 × 7.10","a":52.3,"x":true,"k":"room"},{"n":"بلكونة","p":[[598,1315],[795,1315],[795,1430],[598,1430]],"d":"4.11 × 2.11","a":7.5,"x":true,"k":"out"}]},"v45-f1-left":{"w":872,"h":1563,"net":150,"ext":8,"gross":172,"rooms":[{"n":"نوم رئيسي","p":[[140,145],[322,145],[322,305],[140,305]],"d":"4.03 × 3.88","a":15.6,"x":false,"k":"room"},{"n":"حمام رئيسي","p":[[325,150],[428,150],[428,262],[325,262]],"d":"1.84 × 2.45","a":4.5,"x":false,"k":"wet"},{"n":"طرقة","p":[[322,262],[430,262],[430,410],[360,410],[360,590],[303,590],[303,305],[322,305]],"d":null,"a":14,"x":true,"k":"hall"},{"n":"نوم","p":[[128,328],[303,328],[303,490],[128,490]],"d":"3.60 × 3.60","a":13.0,"x":false,"k":"room"},{"n":"حمام","p":[[360,410],[435,410],[435,580],[360,580]],"d":"1.52 × 2.76","a":4.2,"x":false,"k":"wet"},{"n":"نوم","p":[[120,495],[303,495],[303,695],[120,695]],"d":"3.84 × 4.49","a":17.2,"x":false,"k":"room"},{"n":"مطبخ","p":[[108,715],[310,715],[310,860],[108,860]],"d":"4.41 × 3.00","a":13.2,"x":false,"k":"wet"},{"n":"حمام ضيوف","p":[[110,860],[225,860],[225,915],[110,915]],"d":"2.35 × 1.19","a":2.8,"x":true,"k":"wet"},{"n":"طعام","p":[[108,915],[380,915],[380,1012],[108,1012]],"d":"5.77 × 2.20","a":12.7,"x":true,"k":"room"},{"n":"استقبال","p":[[110,1012],[380,1012],[380,995],[462,995],[462,1320],[110,1320]],"d":"7.36 × 7.10","a":52.3,"x":true,"k":"room"},{"n":"بلكونة","p":[[110,1355],[300,1355],[300,1450],[110,1450]],"d":"4.11 × 2.11","a":7.5,"x":true,"k":"out"}]},"v45-f3-right":{"w":856,"h":1534,"net":126,"ext":30,"gross":145,"rooms":[{"n":"نوم رئيسي","p":[[498,158],[660,158],[660,300],[498,300]],"d":"4.00 × 3.88","a":15.5,"x":false,"k":"room"},{"n":"حمام رئيسي","p":[[400,160],[490,160],[490,275],[400,275]],"d":"1.85 × 2.45","a":4.5,"x":false,"k":"wet"},{"n":"طرقة","p":[[400,277],[495,277],[495,300],[662,300],[662,335],[537,335],[537,425],[550,425],[550,590],[490,590],[490,420],[400,420]],"d":null,"a":14,"x":true,"k":"hall"},{"n":"نوم","p":[[537,335],[705,335],[705,492],[537,492]],"d":"3.60 × 3.60","a":13.0,"x":false,"k":"room"},{"n":"حمام","p":[[408,420],[490,420],[490,590],[408,590]],"d":"1.52 × 2.76","a":4.2,"x":false,"k":"wet"},{"n":"نوم","p":[[550,515],[738,515],[738,705],[550,705]],"d":"3.89 × 4.49","a":17.5,"x":false,"k":"room"},{"n":"مطبخ","p":[[570,725],[762,725],[762,858],[570,858]],"d":"4.06 × 3.00","a":12.2,"x":false,"k":"wet"},{"n":"حمام ضيوف","p":[[620,860],[790,860],[790,915],[620,915]],"d":"2.35 × 1.19","a":2.8,"x":true,"k":"wet"},{"n":"استقبال","p":[[437,920],[795,920],[795,1255],[437,1255]],"d":"7.36 × 5.81","a":42.8,"x":false,"k":"room"},{"n":"تراس مفتوح","p":[[437,1255],[795,1255],[795,1450],[437,1450]],"d":"7.36 × 3.85","a":30,"x":true,"k":"out"}]},"v45-f3-left":{"w":874,"h":1563,"net":126,"ext":30,"gross":145,"rooms":[{"n":"نوم رئيسي","p":[[110,70],[302,70],[302,205],[110,205]],"d":"4.03 × 3.88","a":15.6,"x":false,"k":"room"},{"n":"حمام رئيسي","p":[[305,75],[400,75],[400,200],[305,200]],"d":"1.84 × 2.45","a":4.5,"x":false,"k":"wet"},{"n":"طرقة","p":[[302,200],[402,200],[402,335],[332,335],[332,555],[278,555],[278,222],[302,222]],"d":null,"a":13,"x":true,"k":"hall"},{"n":"نوم","p":[[100,262],[278,262],[278,422],[100,422]],"d":"3.60 × 3.60","a":13.0,"x":false,"k":"room"},{"n":"حمام","p":[[332,335],[408,335],[408,505],[332,505]],"d":"1.52 × 2.76","a":4.2,"x":false,"k":"wet"},{"n":"نوم","p":[[95,445],[278,445],[278,650],[95,650]],"d":"3.84 × 4.49","a":17.2,"x":false,"k":"room"},{"n":"مطبخ","p":[[80,648],[298,648],[298,790],[80,790]],"d":"4.41 × 3.00","a":13.2,"x":false,"k":"wet"},{"n":"حمام ضيوف","p":[[85,795],[200,795],[200,850],[85,850]],"d":"2.35 × 1.19","a":2.8,"x":true,"k":"wet"},{"n":"استقبال","p":[[85,855],[345,855],[345,920],[440,920],[440,1195],[85,1195]],"d":"7.36 × 5.81","a":42.8,"x":false,"k":"room"},{"n":"تراس مفتوح","p":[[85,1198],[440,1198],[440,1390],[85,1390]],"d":"7.36 × 3.85","a":30,"x":true,"k":"out"}]}};
+const SIDES=['يمين الواجهة','يسار الواجهة'];
+const kindOf=q=>q.f==='bal'?'out':(q.f==='wc'||q.f==='kit')?'wet':/طرقة|مدخل/.test(q.n)?'hall':'room';
+const v45=(f,typ)=>SIDES.map((s,u)=>{const k=`v45-${f}-${u?'left':'right'}`,P=V45[k];return{side:s,beds:3,baths:3,area:P.net,gross:P.gross,ext:P.ext,extName:{f0:'جنينة',f1:'بلكونة',f3:'تراس مفتوح'}[f],plan:`img/plans/${k}.webp`,pw:P.w,ph:P.h,scale:44,rooms:P.rooms,plan3d:`img/3d/${k}.jpg`,typical:typ,approx:true}});
+const typeUnit=t=>{const T=TYPES[t];const rooms=T.rooms.map(q=>{const xs=q.p.map(p=>p[0]),ys=q.p.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),a=area(q.p);return{n:q.n,p:q.p.map(p=>[(p[0]+1)*40,(p[1]+2)*40]),d:q.p.length===4?`${w.toFixed(2)} × ${h.toFixed(2)}`:null,a:+a.toFixed(1),x:false,k:kindOf(q)}});
+ return{beds:T.beds,baths:t==='A'?3:1,area:T.net,gross:T.gross,ext:t==='A'?7:5,extName:'بلكونة',plan:null,pw:(T.w+2)*40,ph:(T.h+3)*40,scale:40,rooms,plan3d:null,demo:true}};
+/* ---------- البيانات الحقيقية من ملف أسعار أراكو (عدّل هنا) ----------
+   كل مشروع: الاسم، الحي، الإحداثيات (من لينك جوجل ماب)، صورة الغلاف، أبعاد المجسم، عدد الأدوار
+   units: لكل دور قائمة الوحدات المعروضة للبيع: U(المساحة، التفاصيل، الكاش، سعر التقسيط، المقدم، قسط كل 3 شهور، مدة التقسيط بالشهور، [نوع المساحة الخارجية، مساحتها])
+   الوحدات اللي مش في الملف بتظهر "مش متاحة". */
+const SERV={garage:100000,elevator:100000,water:100000,elec:100000,expected:'سنة',final:'سنة ونص'};
+const U=(area,det,cash,inst,down,q,months,extra)=>({area,det,cash,inst,down,q,months,extra:extra||null});
+const PROJ=[
+ {id:'v52',name:'فيلا 52',district:'الحي الثالث شرق',lat:30.148838,lng:31.63702,cover:'img/buildings/b2-arako.jpg',w:16,d:22,nf:4,link:'https://maps.app.goo.gl/1W7w7W5KxqTHKmvc8',
+  units:{1:[U(180,'شقة دور أول شمال الواجهة',3420000,3600000,1800000,450000,12)],2:[U(180,'شقة دور ثاني يمين الواجهة',3420000,3600000,1800000,450000,12)],
+   3:[U(240,'دور ثالث يمين الواجهة',4560000,4800000,2400000,600000,12,['تراس',60]),U(240,'دور ثالث يسار الواجهة',4560000,4800000,2400000,600000,12,['تراس',60])]}},
+ {id:'v45',name:'فيلا 45',district:'الحي الثالث شرق',lat:30.147657,lng:31.637121,cover:'img/buildings/b1-villa45.jpg',w:19,d:28,nf:4,link:'https://www.google.com/maps/search/30.147657,31.637121',plans:true,
+  units:{0:[U(260,'دور أرضي يمين الواجهة',4940000,5122000,2561000,640250,12,['حديقة',120])]}},
+ {id:'v103',name:'فيلا 103',district:'الحي الثالث شرق',lat:30.145734,lng:31.630904,cover:'img/buildings/b3.jpg',w:16,d:22,nf:4,link:'https://maps.app.goo.gl/Hw3nXLX1TQFBPwmb8',
+  units:{0:[U(230,'دور أرضي يسار الواجهة · مدخل خاص',4255000,4485000,2242500,560625,12,['حديقة أمامية',40])],3:[U(200,'شقة دور ثالث',3700000,3900000,1950000,487500,12,['تراس',60])]}},
+ {id:'v115',name:'فيلا 115',district:'الحي الثالث شرق',lat:30.138946,lng:31.638805,cover:'img/buildings/b6.jpg',w:16,d:22,nf:4,link:'https://maps.app.goo.gl/mtqGe487dAz9PhTg6',
+  units:{0:[U(240,'دور أرضي يمين الواجهة',4440000,4680000,2340000,585000,12),U(240,'دور أرضي يمين الواجهة',4440000,4680000,2340000,585000,12)],
+   1:[U(250,'دور أول يمين الواجهة',4625000,4875000,2437500,609375,12),U(250,'دور أول يسار الواجهة',4625000,4875000,2437500,609375,12)],
+   2:[U(250,'دور ثاني يمين الواجهة',4625000,4875000,2437500,609375,12),U(250,'دور ثاني يمين الواجهة',4625000,4875000,2437500,609375,12)],
+   3:[U(200,'دور ثالث يمين الواجهة',3700000,3900000,1950000,487500,12,['تراس',60]),U(200,'دور ثالث يمين الواجهة',3700000,3900000,1950000,487500,12,['تراس',60])]}},
+ {id:'v5051',name:'فيلا 50/51',district:'الحي السابع',lat:30.146703,lng:31.605055,cover:'img/buildings/b5.jpg',w:24,d:24,nf:3,link:'https://maps.app.goo.gl/bRHxru8yF1nUm5Zc7',
+  units:{0:[U(290,'أرضي يمين الواجهة',5800000,6090000,3045000,507500,18,['حديقة',210]),U(195,'أرضي يمين الواجهة',3900000,4290000,2145000,357500,18,['حديقة',50]),U(240,'أرضي وسط يسار الواجهة (دوبلكس)',4800000,5040000,2520000,420000,18),U(290,'أرضي يسار الواجهة',5800000,6090000,3045000,507500,18,['حديقة',220]),U(195,'أرضي خلفي',3705000,4095000,2047500,341250,18,['حديقة',130])],
+   1:[U(300,'دور أول يمين الواجهة',6000000,6300000,3150000,525000,18),U(200,'دور أول يسار الواجهة',4000000,4400000,2200000,366667,18),U(300,'دور أول يسار الواجهة',6000000,6300000,3150000,525000,18),U(200,'دور أول خلفي',null,4200000,2100000,350000,18)],
+   2:[U(300,'دور ثاني يمين الواجهة',6000000,6300000,3150000,525000,18),U(200,'دور ثاني يمين الواجهة',4000000,4400000,2200000,366667,18),U(200,'دور ثاني يسار الواجهة',4000000,4400000,2200000,366667,18),U(300,'دور ثاني يسار الواجهة',6000000,6300000,3150000,525000,18),U(200,'دور ثاني خلفي',3800000,4200000,2100000,350000,18)]}},
+ {id:'b49',name:'عمارة 49',district:'المنطقة التاسعة',lat:30.170813,lng:31.638238,cover:'img/buildings/b4.jpg',w:16,d:22,nf:4,link:'https://maps.app.goo.gl/jMvAfdZPCupLfQyw8',
+  units:{0:[U(250,'دور أرضي يسار الواجهة',4750000,5000000,2500000,625000,12)]}},
+ {id:'shops',name:'محلات منطقة الورش',district:'منطقة الورش',lat:30.163224,lng:31.613247,cover:'img/shops.jpg',w:22,d:12,nf:2,shop:true,noShare:true,link:'https://maps.app.goo.gl/CtXDeHx6Jb6haLaH8',
+  units:{0:[U(75,'محل أرضي رقم 2',8250000,9000000,4500000,1125000,12),U(45,'محل أرضي رقم 3',4500000,4950000,2475000,618750,12),U(45,'محل أرضي رقم 3',4500000,4950000,2475000,618750,12),U(45,'محل أرضي رقم 4',4500000,4950000,2475000,618750,12)],
+   1:[U(94,'محل دور أول رقم 1',5640000,6580000,3290000,822500,12),U(74,'محل دور أول رقم 2',3700000,4440000,2220000,555000,12)]}},
+];
+const FN=['الأرضي','الأول','الثاني','الثالث','الرابع','الخامس'];
+TYPES.S={w:8,h:10,beds:0,rooms:[r('محل',0,0,8,8.4),r('حمام',0,8.4,2.2,10,'wc'),r('مخزن',2.2,8.4,8,10)]};TYPES.S.net=Math.round(TYPES.S.rooms.reduce((t,q)=>t+area(q.p),0));TYPES.S.gross=TYPES.S.net;
+/* مسقط علوي توضيحي للوحدات اللي لسه مالهاش رسم هندسي حقيقي (نموذج A لـ 200 م² وأكتر، B للأصغر، S للمحلات) */
+const demoPlan=(x,p)=>{const t=p.shop?'S':(x.area>=200?'A':'B'),d=typeUnit(t);return{rooms:d.rooms,pw:d.pw,ph:d.ph,scale:d.scale,demo:true,beds:null,baths:null}};
+const toUnit=(x,p)=>Object.assign({side:x.det,det:x.det,area:x.area,ext:x.extra?x.extra[1]:null,extName:x.extra?x.extra[0]:null,cash:x.cash,inst:x.inst,down:x.down,q:x.q,months:x.months,plan:null,sold:false,shop:!!p.shop},demoPlan(x,p));
+const BUILDINGS=PROJ.map(p=>{
+ const floors=[];for(let f=0;f<p.nf;f++)floors.push({name:FN[f],units:(p.units[f]||[]).map(x=>toUnit(x,p))});
+ if(p.plans){ // فيلا 45: الرسومات الهندسية الحقيقية
+  const mk=(f,typ)=>v45(f,typ).map(u=>Object.assign(u,{sold:true,det:`دور ${FN[{f0:0,f1:1,f3:3}[f]]} ${u.side}`}));
+  const g=mk('f0'),one=mk('f1'),two=mk('f1',true),three=mk('f3');
+  Object.assign(g[0],floors[0].units[0],{plan:g[0].plan,rooms:g[0].rooms,pw:g[0].pw,ph:g[0].ph,scale:44,plan3d:g[0].plan3d,beds:3,baths:3,approx:false});
+  floors[0].units=g;floors[1].units=one;floors[2].units=two;floors[3].units=three;
+ }
+ return Object.assign({},p,{floors});
+});
+BUILDINGS.forEach(b=>{let no=1;b.floors.forEach(f=>f.units.forEach(u=>{u.no=no++}))});
+
+const DISTRICTS=[{name:'الحي الثالث شرق',lat:30.1525,lng:31.6345},{name:'الحي السابع',lat:30.1505,lng:31.6020},{name:'المنطقة التاسعة',lat:30.1745,lng:31.6382},{name:'منطقة الورش',lat:30.1668,lng:31.6125}];
+const avail=b=>b.floors.flatMap(f=>f.units).filter(u=>!u.sold).length;
+const missing=(label,path)=>`<div class="ph-missing"><b>${label}</b><span>ضع الصورة في المسار:</span><code>${esc(path)}</code></div>`;
+
+/* ---------- landing sections ---------- */
+const AL=document.getElementById('alsrc');if(AL)$('#alplan').innerHTML=AL.innerHTML;
+const allAvail=BUILDINGS.flatMap(b=>b.floors.flatMap(f=>f.units)).filter(u=>!u.sold&&u.inst);
+const AREAS=[{name:'الحي الثالث شرق',img:'img/buildings/b1-villa45.jpg'},{name:'الحي السابع',img:'img/buildings/b5.jpg'},{name:'المنطقة التاسعة',img:'img/buildings/b4.jpg'},{name:'منطقة الورش',img:'img/shops.jpg'}];
+$('#atiles').innerHTML=AREAS.map(A=>{const bs=BUILDINGS.filter(b=>b.district===A.name),n=bs.reduce((t,b)=>t+avail(b),0);return`<button type="button" class="atile" data-a="${esc(A.name)}"><span class="im" style="background-image:url('${A.img}')"></span><span class="at"><b>${esc(A.name)}</b><span>${bs.length} ${bs.length>1?'مشروعات':'مشروع'} · ${n} وحدة متاحة</span></span></button>`}).join('');
+const minCash=Math.min(...allAvail.filter(u=>u.cash&&!u.shop).map(u=>u.cash));
+const FIG=[[BUILDINGS.length,'مشروعات في الشروق'],[allAvail.length,'وحدة متاحة دلوقتي'],['4','مناطق'],['50%','مقدم'],['18','شهر أطول مدة تقسيط'],[(minCash/1e6).toFixed(2).replace(/0$/,'')+' مليون','أسعار الشقق تبدأ من']];
+$('#fgrid').innerHTML=FIG.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const FEAT=['v45','v52','v5051'];
+$('#pcards').innerHTML=FEAT.map(id=>{const i=BUILDINGS.findIndex(b=>b.id===id),b=BUILDINGS[i],us=b.floors.flatMap(f=>f.units).filter(u=>!u.sold&&u.cash),ar=b.floors.flatMap(f=>f.units).filter(u=>!u.sold).map(u=>u.area);
+ return`<button type="button" class="pcard" data-b="${i}"><span class="im" style="background-image:url('${esc(b.cover)}')"></span><b>${esc(b.name)}</b><span>${esc(b.district)} · ${Math.min(...ar)}${Math.max(...ar)!==Math.min(...ar)?'–'+Math.max(...ar):''} م² · من ${egp(Math.min(...us.map(u=>u.cash)))} ج.م</span></button>`}).join('');
+$('#pcards').addEventListener('click',e=>{const t=e.target.closest('.pcard');if(t)openBuilding(+t.dataset.b)});
+$('#openV45').addEventListener('click',e=>{e.preventDefault();openBuilding(BUILDINGS.findIndex(b=>b.id==='v45'))});
+$('#fType').innerHTML=BUILDINGS.map(b=>`<option>${esc(b.name)} · ${esc(b.district)}</option>`).join('')+'<option>لسه بختار</option>';
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+/* ---------- custom map ---------- */
+const listEl=$('#blist');
+listEl.innerHTML=BUILDINGS.map((b,i)=>`<button type="button" data-b="${i}"><i style="background:${avail(b)?'var(--gold)':'var(--sold)'}"></i>${esc(b.name)} · ${esc(b.district)}</button>`).join('');
+listEl.addEventListener('click',e=>{const t=e.target.closest('button');if(t)openBuilding(+t.dataset.b)});
+if(window.L){
+ const bounds=[[30.095,31.560],[30.182,31.680]];
+ const map=L.map('map',{scrollWheelZoom:false,minZoom:13,maxZoom:17,maxBounds:[[30.085,31.545],[30.19,31.695]],zoomControl:true}).setView([30.1345,31.6185],14);
+ const TileL=L.GridLayer.extend({createTile(c){const t=document.createElement('img');t.alt='';const d=(window.TILES||{})[c.z+'/'+c.x+'/'+c.y];if(d)t.src='data:image/png;base64,'+d;return t}});
+ new TileL({minZoom:13,maxZoom:17,maxNativeZoom:16,bounds,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ DISTRICTS.forEach(d=>L.marker([d.lat,d.lng],{icon:L.divIcon({className:'dlabel',html:esc(d.name)}),interactive:false,keyboard:false}).addTo(map));
+ BUILDINGS.forEach((b,i)=>{const a=avail(b);
+  const m=L.marker([b.lat,b.lng],{title:`${b.name}، ${a?a+' وحدات متاحة':'مكتملة البيع'}`,riseOnHover:true,icon:L.divIcon({className:'',html:`<div class="pinw ${a?'ok':'sold'}">${pinIso()}<b>${a||'✕'}</b></div>`,iconSize:[64,64],iconAnchor:[32,58],popupAnchor:[0,-58]})}).addTo(map);
+  m.bindPopup(`<button class="bcard" type="button" data-b="${i}"><div class="im" style="background-image:url('${esc(b.cover)}')"></div><div class="bd"><b>${esc(b.name)}</b><span class="s">${esc(b.district)} · ${b.nf} أدوار · من ${egp(Math.min(...b.floors.flatMap(f=>f.units).filter(u=>u.cash).map(u=>u.cash)))} ج.م</span><span class="go"><span>${a?a+' وحدات متاحة':'مكتملة البيع'}</span><span>اختار الدور ←</span></span></div></button>`,{className:'card-pop',closeButton:false,autoPan:true,autoPanPadding:[24,24],maxWidth:260,minWidth:260});
+  m.on('mouseover',()=>m.openPopup());
+  m.on('keypress',e=>{if(e.originalEvent.key==='Enter')openBuilding(i)});
+ });
+ map.on('popupopen',e=>{const c=e.popup.getElement().querySelector('.bcard');if(c)c.onclick=()=>{openBuilding(+c.dataset.b);map.closePopup()}});
+ map.fitBounds(BUILDINGS.map(b=>[b.lat,b.lng]),{padding:[70,70],maxZoom:15});
+ $('#atiles').addEventListener('click',e=>{const t=e.target.closest('.atile');if(!t)return;const bs=BUILDINGS.filter(b=>b.district===t.dataset.a);$('#plan').scrollIntoView({behavior:'smooth'});setTimeout(()=>map.fitBounds(bs.map(b=>[b.lat,b.lng]),{padding:[90,90],maxZoom:16}),500)});
+}else{$('#map').innerHTML='<p style="padding:24px;direction:rtl">الخريطة مش متاحة دلوقتي، اختار العمارة من القائمة تحت.</p>'}
+
+/* ---------- modal ---------- */
+const modal=$('#modal'),sheet=$('#sheet');let lastFocus=null,cur={b:0,f:0,u:0};
+const close=()=>{modal.classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('on'))return;if(e.key==='Escape')close();if(sheet.querySelector('.uv')&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))step(e.key==='ArrowLeft'?1:-1)});
+const show=()=>{if(!modal.classList.contains('on')){lastFocus=document.activeElement;modal.classList.add('on');document.body.style.overflow='hidden'}sheet.querySelector('.x').focus()};
+
+/* plan drawing (2D) — light for cards, dark for the apartment sheet */
+const cen=p=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]};
+function plan2D(u,dark,interactive){
+ const img=u.plan?`<image href="${esc(u.plan)}" width="${u.pw}" height="${u.ph}" class="${dark?'inv':''}"/>`:'';
+ const walls=u.plan?'':u.rooms.map(q=>`<polygon points="${q.p.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${dark?'#F2F0EC':'#141414'}" stroke-width="5"/>`).join('')+u.rooms.map(q=>{const[cx,cy]=cen(q.p);return`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="16" font-weight="600" fill="${dark?'#F2F0EC':'#141414'}">${esc(q.n)}</text>`}).join('');
+ const overlay=interactive&&u.demo?u.rooms.map((q,i)=>`<g class="rg" data-r="${i}" tabindex="0" role="button" aria-label="${esc(q.n)}"><polygon class="rp" points="${q.p.map(p=>p.join(',')).join(' ')}"/></g>`).join(''):interactive?u.rooms.map((q,i)=>{const[cx,cy]=cen(q.p),lab=(q.x?'~':'')+q.a+' م²',fs=u.plan?26:15,w=lab.length*fs*.55+fs;return`<g class="rg" data-r="${i}" tabindex="0" role="button" aria-label="${esc(q.n)}"><polygon class="rp" points="${q.p.map(p=>p.join(',')).join(' ')}"/><g class="tag2" transform="translate(${cx} ${cy+(u.plan?30:18)})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.5}" rx="${fs*.75}"/><text text-anchor="middle" y="${fs*.3}" style="font-size:${fs}px">${lab}</text></g></g>`}).join(''):'';
+ return `<svg viewBox="0 0 ${u.pw} ${u.ph}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="الرسم الهندسي للشقة">${img}${walls}${overlay}</svg>`}
+/* clay 3D generated from room boundaries */
+function clay3D(u,selR){
+ const s=u.scale,H=1.15,rooms=u.rooms.map(q=>({...q,m:q.p.map(p=>[p[0]/s,p[1]/s])}));
+ const fill={room:'#F4F1EC',wet:'#E2E8EF',hall:'#EAE6DF',out:'#E3ECE2'};
+ let floorsS='',walls=[];
+ rooms.forEach((q,i)=>{floorsS+=`<polygon points="${pts(q.m.map(p=>[p[0],p[1],0]))}" fill="${i==selR?'#E9D9B4':fill[q.k]}" stroke="#8D877E" stroke-width=".04"/>`;
+  if(q.k==='out')return;
+  q.m.forEach((p,j)=>{const n=q.m[(j+1)%q.m.length];walls.push({k:(p[0]+n[0]+p[1]+n[1])/2,poly:[[p[0],p[1],0],[n[0],n[1],0],[n[0],n[1],H],[p[0],p[1],H]]})})});
+ walls.sort((a,b)=>a.k-b.k);
+ const all=rooms.flatMap(q=>q.m),xs=all.map(p=>iso(p[0],p[1])[0]),ys=all.map(p=>iso(p[0],p[1],0)[1]);
+ const vb=`${Math.min(...xs)-1} ${Math.min(...ys)-H-1} ${Math.max(...xs)-Math.min(...xs)+2} ${Math.max(...ys)-Math.min(...ys)+H+2}`;
+ const lbl=rooms.map(q=>{if(q.k==='hall')return'';const[cx,cy]=cen(q.m),[X,Y]=iso(cx,cy,0);return`<text x="${X}" y="${Y}" text-anchor="middle" font-size=".55" font-weight="600" fill="#3A3733">${esc(q.n)}</text>`}).join('');
+ return `<svg viewBox="${vb}" role="img" aria-label="مجسم كلاي ثلاثي الأبعاد للشقة"><rect x="-999" y="-999" width="2999" height="2999" fill="#ECE9E4"/>${floorsS}${lbl}${walls.map(w=>`<polygon points="${pts(w.poly)}" fill="#FFFFFF" fill-opacity=".92" stroke="#77716A" stroke-width=".035"/>`).join('')}</svg>`}
+
+function openBuilding(bi,fi){cur.b=bi;const b=BUILDINGS[bi];if(fi===undefined){fi=b.floors.findIndex(f=>f.units.some(u=>!u.sold));if(fi<0)fi=0}cur.f=fi;const F=b.floors[fi];
+ const full=b.floors.map(f=>!f.units.length||f.units.every(u=>u.sold)),names=b.floors.map(f=>f.name);
+ sheet.innerHTML=`<button class="x" type="button" aria-label="إغلاق">×</button><div class="bs">
+ <div class="side"><h3 id="mTitle">${esc(b.name)}</h3><p class="sub">${esc(b.district)} · ${avail(b)} وحدات متاحة · <a href="${esc(b.link)}" target="_blank" rel="noopener">الموقع على الخريطة</a></p>
+  <div class="isob">${isoSVG({w:b.w,d:b.d,floors:b.nf,sel:fi,full,interactive:true,labels:true,names,trees:true,alt:'اختار الدور من المجسم'})}</div>
+  <div class="flist" role="group" aria-label="اختار الدور">${b.floors.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===fi}" class="${full[i]?'full':''}">${esc(f.name)}</button>`).join('')}</div>
+  <p class="hint2">اضغط على أي دور في المجسم. الرمادي مكتمل البيع.</p></div>
+ <div class="main"><div class="fbar"><b>الدور ${esc(F.name)}</b><span>${F.units.filter(u=>!u.sold).length} وحدات متاحة</span></div>
+  <div class="ugrid">${F.units.map((u,k)=>`<button class="ucard" type="button" data-u="${k}"><div class="th">${plan2D(u,false,false)}${u.demo?'<span class="dtag">مسقط توضيحي</span>':''}</div><div class="lb"><div><b>${u.shop?'محل':'شقة'} ${u.no} · ${u.area} م²</b><small>${esc(u.det||u.side)}${u.cash?' · '+egp(u.cash)+' ج.م':''}</small></div><span class="st ${u.sold?'sold':'ok'}">${u.sold?'مش متاحة':'متاحة'}</span></div></button>`).join('')}</div>
+  ${F.units.length?'':'<p class="lead" style="padding:40px 0">الدور ده مكتمل البيع.</p>'}${F.units.some(u=>u.typical)?'<p class="hint2">الدور ده متكرر بنفس مسقط الدور الأول.</p>':''}</div></div>`;
+ sheet.querySelector('.x').onclick=close;
+ const go=i=>{openBuilding(bi,i);const el=sheet.querySelector(`.fl[data-f="${i}"]`);el&&el.focus()};
+ sheet.querySelectorAll('.fl').forEach(g=>{g.onclick=()=>go(+g.dataset.f);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(+g.dataset.f)}}});
+ sheet.querySelectorAll('.flist button').forEach(x=>x.onclick=()=>go(+x.dataset.f));
+ sheet.querySelectorAll('.ucard').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
+ show()}
+const allUnits=()=>{const b=BUILDINGS[cur.b];return b.floors.flatMap((f,fi)=>f.units.map((u,ui)=>({fi,ui})))};
+function step(d){const L=allUnits(),i=L.findIndex(x=>x.fi===cur.f&&x.ui===cur.u),n=L[(i+d+L.length)%L.length];cur.f=n.fi;openUnit(n.ui)}
+function payHTML(u,mode,b){
+ if(!u.inst)return'<div class="pay2"><p>السعر عند التواصل.</p></div>';
+ const n=Math.round(u.months/3),today=new Date();
+ const rows=mode==='cash'?'':[`<li><span>المقدم (50%) عند التعاقد</span><b>${egp(u.down)}</b></li>`].concat([...Array(n)].map((_,i)=>`<li><span>القسط ${i+1} · ${fmtD(addM(today,(i+1)*3))}</span><b>${egp(u.q)}</b></li>`)).join('');
+ return`<div class="pay2"><div class="ptog" role="tablist"><button type="button" data-p="inst" aria-selected="${mode!=='cash'}">تقسيط ${u.months} شهر</button><button type="button" data-p="cash" aria-selected="${mode==='cash'}">كاش</button></div>
+ ${mode==='cash'?`<div class="pbig"><span>سعر الكاش</span><b>${u.cash?egp(u.cash)+' ج.م':'يُحدد عند التواصل'}</b>${u.cash&&u.inst?`<small>توفّر ${egp(u.inst-u.cash)} ج.م عن سعر التقسيط</small>`:''}</div>`
+ :`<div class="pbig"><span>سعر التقسيط</span><b>${egp(u.inst)} ج.م</b><small>مقدم ${egp(u.down)} + ${n} أقساط كل 3 شهور × ${egp(u.q)}</small></div><ol class="sched">${rows}</ol>`}
+ <p class="pnote">${b.noShare?'':`يُضاف: حصة جراج ${egp(SERV.garage)} · حصة أسانسير ${egp(SERV.elevator)} · `}عداد مياه ${egp(SERV.water)} · عداد كهرباء ${egp(SERV.elec)} ج.م. التسليم المتوقع خلال ${SERV.expected}، والنهائي خلال ${SERV.final}.</p></div>`}
+function openUnit(k,view,pmode){cur.u=k;const b=BUILDINGS[cur.b],F=b.floors[cur.f],u=F.units[k];view=view||'2d';pmode=pmode||'inst';
+ const msg=encodeURIComponent(`مرحبًا أراكو، مهتم بالوحدة ${u.no} (${u.det||u.side}، ${u.area} م²) في ${b.name}، الدور ${F.name}. ممكن التفاصيل؟`);
+ const ap=u.approx?'~':'';
+ sheet.innerHTML=`<button class="x dk" type="button" aria-label="إغلاق">×</button><div class="uv">
+ <div class="uv-photo" style="background-image:url('${esc(b.cover)}')"><div class="tl"><span>الموقع</span><b>${esc(b.district)}، الشروق</b><a href="${esc(b.link)}" target="_blank" rel="noopener" style="color:#fff;font-size:13px">افتح على جوجل ماب</a></div>
+  <div class="ov"><div class="nm">${esc(b.name)} · ${u.shop?'محل':'شقة'} ${u.no}</div><div class="big">${ap}${u.area}<small>م²</small></div><div class="nm" style="opacity:.75;font-size:14px">${esc(u.det||u.side)}</div></div></div>
+ <div class="uv-panel">
+  <div class="uv-head"><h3 id="mTitle">الدور ${esc(F.name)}</h3><div class="ar">${u.sold?'<span class="st sold">مش متاحة</span>':u.cash?egp(u.cash)+'<small style="font-size:.45em"> ج.م كاش</small>':''}</div></div>
+  <div class="uv-sub"><span>${esc(u.det||u.side)} · <b class="st ${u.sold?'sold':'ok'}">${u.sold?'مش متاحة':'متاحة'}</b></span><div class="tabs" role="tablist"><button type="button" role="tab" data-v="2d" aria-selected="${view==='2d'}">الرسم الهندسي</button><button type="button" role="tab" data-v="3d" aria-selected="${view==='3d'}">3D</button></div></div>
+  <div class="stage" id="stage"></div>
+  <div class="rinfo" id="rinfo" aria-live="polite"></div>
+  <div class="ustats"><div><span>المساحة</span><b>${ap}${u.area} م²</b></div><div><span>${esc(u.extName||'مساحة خارجية')}</span><b>${u.ext?ap+u.ext+' م²':'—'}</b></div><div><span>${u.shop?'النوع':'غرف النوم'}</span><b>${u.shop?'تجاري':(u.beds||'—')}</b></div><div><span>التسليم</span><b>${SERV.expected}</b></div></div>
+  ${u.sold?'':payHTML(u,pmode,b)}
+  <div class="uact"><div class="arrows"><button type="button" id="prev" aria-label="الوحدة السابقة">→</button><button type="button" id="next" aria-label="الوحدة التالية">←</button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" type="button" id="back">كل الأدوار</button>${u.sold?'<a class="btn gold" href="#prices" id="alt">وحدات متاحة</a>':`<a class="btn gold" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">احجز معاينة</a>`}</div></div>
+ </div></div>`;
+ const stage=$('#stage'),info=$('#rinfo');
+ const pick=i=>{const q=u.rooms[i];if(u.demo){info.innerHTML=`<b>${esc(q.n)}</b> · مسقط توضيحي`;stage.querySelectorAll('.rg').forEach(el=>el.classList.toggle('on',el.dataset.r==i));return}stage.querySelectorAll('.rg').forEach(el=>el.classList.toggle('on',el.dataset.r==i));info.innerHTML=`<b>${esc(q.n)}</b>${q.d?` · <bdi dir="ltr">${q.d}</bdi> م`:''} · ${q.x?'حوالي ':''}${q.a} م²`};
+ const noPlan=()=>{stage.innerHTML=`<div class="np">${isoSVG({w:b.w,d:b.d,floors:b.nf,sel:cur.f,interactive:false,labels:true,names:b.floors.map(f=>f.name),trees:false,alt:'مكان الوحدة في المجسم'}).replace('<g fill="#fff">','<g fill="#141416" class="dkiso">')}</div>`;
+  info.innerHTML=`الرسم الهندسي للوحدة دي هيتضاف قريبًا. ضع الملف في <code>img/plans/${esc(b.id)}-${u.no}.webp</code>`};
+ const draw=v=>{sheet.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));stage.classList.remove('zoom');
+  if(!u.rooms){noPlan();return}
+  if(v==='3d'){stage.innerHTML=u.plan3d?`<img src="${esc(u.plan3d)}" alt="منظور ثلاثي الأبعاد" style="width:100%;height:100%;object-fit:contain">`:clay3D(u,-1);
+   const im=stage.querySelector('img');if(im)im.onerror=()=>{stage.innerHTML=clay3D(u,-1)};info.textContent='مجسم كلاي متولد من حدود الغرف.';return}
+  stage.innerHTML=plan2D(u,true,true);info.innerHTML=u.demo?`مسقط علوي توضيحي لحد ما يوصل الرسم الهندسي الحقيقي (ضع الملف في <code>img/plans/${esc(b.id)}-${u.no}.webp</code>).`:'قف على أي غرفة عشان تشوف أبعادها ومساحتها. دبل كليك للتكبير.';
+  stage.querySelectorAll('.rg').forEach(el=>{el.onmouseenter=()=>pick(el.dataset.r);el.onclick=()=>pick(el.dataset.r);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el.dataset.r)}}});
+  stage.querySelector('svg').ondblclick=()=>stage.classList.toggle('zoom')};
+ sheet.querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>draw(x.dataset.v));draw(view);
+ sheet.querySelectorAll('.ptog button').forEach(x=>x.onclick=()=>{const cv=sheet.querySelector('.tabs button[aria-selected="true"]').dataset.v;openUnit(k,cv,x.dataset.p)});
+ sheet.querySelector('.x').onclick=close;$('#back').onclick=()=>openBuilding(cur.b,cur.f);
+ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+ const alt=$('#alt');if(alt)alt.onclick=close;
+ show()}
+
+/* ---------- prices table ---------- */
+const priceRows=[];BUILDINGS.forEach((b,bi)=>b.floors.forEach((f,fi)=>f.units.forEach((u,ui)=>{if(!u.sold&&u.inst)priceRows.push({b,bi,fi,ui,u,f})})));
+let pf='all';
+function drawPrices(){const rows=priceRows.filter(r=>pf==='all'||r.b.id===pf);
+ $('#ptable').innerHTML=`<thead><tr><th>المشروع</th><th>الدور</th><th>الوحدة</th><th>المساحة</th><th>كاش</th><th>بالتقسيط</th><th>المقدم 50%</th><th>قسط كل 3 شهور</th><th>المدة</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.b.name)}</td><td>${esc(r.f.name)}</td><td>${esc(r.u.det)}${r.u.ext?` <small>· ${esc(r.u.extName)} ${r.u.ext} م²</small>`:''}</td><td class="n">${r.u.area} م²</td><td class="n">${r.u.cash?egp(r.u.cash):'عند التواصل'}</td><td class="n">${egp(r.u.inst)}</td><td class="n">${egp(r.u.down)}</td><td class="n">${egp(r.u.q)}</td><td class="n">${r.u.months} شهر</td><td><button type="button" class="tbtn" data-k="${r.bi},${r.fi},${r.ui}">التفاصيل</button></td></tr>`).join('')}</tbody>`;
+ $('#pcount').textContent=`${rows.length} وحدة متاحة`}
+$('#pchips').innerHTML=[{id:'all',name:'كل المشروعات'}].concat(BUILDINGS.filter(b=>priceRows.some(r=>r.b===b))).map(b=>`<button type="button" data-p="${b.id}" aria-pressed="${b.id==='all'}">${esc(b.name)}</button>`).join('');
+$('#pchips').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;pf=t.dataset.p;document.querySelectorAll('#pchips button').forEach(x=>x.setAttribute('aria-pressed',x===t));drawPrices()});
+$('#ptable').addEventListener('click',e=>{const t=e.target.closest('.tbtn');if(!t)return;const[bi,fi,ui]=t.dataset.k.split(',').map(Number);cur.b=bi;cur.f=fi;openUnit(ui)});
+drawPrices();
+
+/* lead form */
+$('#lead').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),p=$('#fPhone').value.replace(/\D/g,''),out=$('#formOut');
+ if(!n){out.style.color='var(--sold)';out.textContent='اكتب اسمك من فضلك.';$('#fName').focus();return}
+ if(!/^(20)?01[0125]\d{8}$/.test(p)){out.style.color='var(--sold)';out.textContent='رقم الموبايل غير صحيح.';$('#fPhone').focus();return}
+ const t=encodeURIComponent(`مرحبًا أراكو، أنا ${n} (${p}). مهتم بـ ${$('#fType').value}. ${$('#fMsg').value.trim()}`);
+ out.style.color='var(--ok)';out.innerHTML='';const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${t}`;a.target='_blank';a.rel='noopener';a.textContent='افتح واتساب لإرسال طلبك';out.append('تمام! ',a)});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const el=en.target,sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)*80)+'ms';el.classList.add('in');io.unobserve(el)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
