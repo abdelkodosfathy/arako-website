@@ -914,7 +914,7 @@ const BUILDINGS=PROJ.map(p=>{
  if(p.plans){ // فيلا 45: الرسومات الهندسية الحقيقية
   const mk=(f,typ)=>v45(f,typ).map(u=>Object.assign(u,{sold:true,det:`دور ${FN[{f0:0,f1:1,f3:3}[f]]} ${u.side}`}));
   const g=mk('f0'),one=mk('f1'),two=mk('f1',true),three=mk('f3');
-  Object.assign(g[0],floors[0].units[0],{plan:g[0].plan,rooms:g[0].rooms,pw:g[0].pw,ph:g[0].ph,scale:44,plan3d:g[0].plan3d,beds:3,baths:3,approx:false});
+  Object.assign(g[0],floors[0].units[0],{plan:g[0].plan,rooms:g[0].rooms,pw:g[0].pw,ph:g[0].ph,scale:44,plan3d:g[0].plan3d,beds:3,baths:3,approx:false,demo:false});
   floors[0].units=g;floors[1].units=one;floors[2].units=two;floors[3].units=three;
  }
  return Object.assign({},p,{floors});
